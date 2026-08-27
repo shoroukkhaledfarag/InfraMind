@@ -1,0 +1,13 @@
+<div class="lang-switcher" role="group" [attr.aria-label]="'common.language' | translate">
+  @for (lang of languageService.languages; track lang.code) {
+    <button
+      type="button"
+      class="lang-switcher__btn"
+      [class.lang-switcher__btn--active]="languageService.currentLanguage === lang.code"
+      (click)="setLanguage(lang.code)"
+      [attr.aria-pressed]="languageService.currentLanguage === lang.code"
+    >
+      {{ lang.label }}
+    </button>
+  }
+</div>

@@ -1,0 +1,51 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/breakpoints' as *;
+
+.section {
+  padding: $spacing-xxl 0;
+
+  @include tablet-up {
+    padding: calc($spacing-xxl * 1.5) 0;
+  }
+
+  &--alt {
+    background: $color-surface;
+  }
+
+  &--centered {
+    text-align: center;
+  }
+
+  &__header {
+    margin-bottom: $spacing-xl;
+    max-width: 700px;
+
+    .section--centered & {
+      margin-inline: auto;
+    }
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-secondary;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__title {
+    margin-bottom: $spacing-md;
+  }
+
+  &__subtitle {
+    font-size: 1.125rem;
+    color: $color-text-muted;
+    max-width: 600px;
+
+    .section--centered & {
+      margin-inline: auto;
+    }
+  }
+}

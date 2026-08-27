@@ -1,0 +1,23 @@
+<app-hero titleKey="about.hero.title" subtitleKey="about.hero.subtitle" [compact]="true" />
+
+<app-section titleKey="about.story.title">
+  <p>{{ 'about.story.p1' | translate }}</p>
+  <p>{{ 'about.story.p2' | translate }}</p>
+</app-section>
+
+<app-section titleKey="about.leadership.title" subtitleKey="about.leadership.subtitle" [alt]="true" [centered]="true">
+  <div class="leadership-card">
+    <div class="leadership-card__avatar">KH</div>
+    <h3>{{ 'about.leadership.khaled.name' | translate }}</h3>
+    <p class="leadership-card__role">{{ 'about.leadership.khaled.role' | translate }}</p>
+    <p>{{ 'about.leadership.khaled.bio' | translate }}</p>
+  </div>
+</app-section>
+
+<app-section titleKey="about.values.title" [centered]="true">
+  <div class="grid">
+    <app-card icon="⭐" titleKey="about.values.excellence.title" descriptionKey="about.values.excellence.description" />
+    <app-card icon="🤝" titleKey="about.values.partnership.title" descriptionKey="about.values.partnership.description" />
+    <app-card icon="💡" titleKey="about.values.innovation.title" descriptionKey="about.values.innovation.description" />
+  </div>
+</app-section>

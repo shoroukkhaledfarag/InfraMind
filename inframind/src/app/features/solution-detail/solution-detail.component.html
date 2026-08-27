@@ -1,0 +1,16 @@
+@if (solution(); as sol) {
+  <app-hero [titleKey]="sol.titleKey" [subtitleKey]="sol.descriptionKey" [compact]="true" />
+
+  <app-section [centered]="true">
+    <div class="detail-icon">{{ sol.icon }}</div>
+    <p class="detail-description">{{ sol.descriptionKey | translate }}</p>
+    <div class="detail-actions">
+      <app-button variant="primary" route="/contact">
+        {{ 'solutions.detail.cta' | translate }}
+      </app-button>
+      <app-button variant="outline" route="/contact">
+        {{ 'solutions.detail.contact' | translate }}
+      </app-button>
+    </div>
+  </app-section>
+}

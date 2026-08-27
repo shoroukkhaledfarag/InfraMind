@@ -1,0 +1,88 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/breakpoints' as *;
+
+.hero {
+  position: relative;
+  padding: $spacing-xxl 0;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  @include tablet-up {
+    padding: calc($spacing-xxl * 2) 0;
+    min-height: 70vh;
+  }
+
+  &--compact {
+    min-height: auto;
+    padding: $spacing-xxl 0;
+
+    @include tablet-up {
+      padding: calc($spacing-xxl * 1.5) 0;
+    }
+  }
+
+  &__background {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 50%, $color-secondary 100%);
+    opacity: 0.95;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(40, 167, 69, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0, 119, 204, 0.2) 0%, transparent 50%);
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    color: $color-background;
+    max-width: 800px;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-accent-light;
+    margin-bottom: $spacing-md;
+  }
+
+  &__title {
+    color: $color-background;
+    margin-bottom: $spacing-lg;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  &__subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: $spacing-xl;
+    max-width: 600px;
+    line-height: 1.7;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+
+    .btn--outline {
+      color: $color-background;
+      border-color: $color-background;
+
+      &:hover:not(:disabled) {
+        background: $color-background;
+        color: $color-primary;
+      }
+    }
+  }
+}

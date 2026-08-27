@@ -1,0 +1,14 @@
+[
+  { "id": "about", "labelKey": "nav.about", "route": "/about", "order": 1 },
+  {
+    "id": "offerings",
+    "labelKey": "nav.offerings",
+    "order": 2,
+    "children": [
+      { "id": "solutions", "labelKey": "nav.solutions", "route": "/solutions", "order": 1 },
+      { "id": "industries", "labelKey": "nav.industries", "route": "/industries", "order": 2 },
+      { "id": "brands", "labelKey": "nav.brands", "route": "/brands", "order": 3 },
+      { "id": "services", "labelKey": "nav.services", "route": "/services", "order": 4 }
+    ]
+  }
+]

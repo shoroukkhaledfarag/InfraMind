@@ -1,0 +1,73 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/breakpoints' as *;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-md;
+
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 31, 61, 0.6);
+    backdrop-filter: blur(4px);
+  }
+
+  &__dialog {
+    position: relative;
+    background: $color-background;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow: auto;
+    animation: modalIn 0.2s ease;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $spacing-lg;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__title {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  &__close {
+    font-size: 1.5rem;
+    line-height: 1;
+    color: $color-text-muted;
+    padding: $spacing-xs;
+    border-radius: $radius-sm;
+    transition: all $transition-base;
+
+    &:hover {
+      color: $color-text;
+      background: $color-surface;
+    }
+  }
+
+  &__body {
+    padding: $spacing-lg;
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

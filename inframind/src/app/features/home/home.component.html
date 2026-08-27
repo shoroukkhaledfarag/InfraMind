@@ -1,0 +1,74 @@
+<app-hero
+  eyebrowKey="home.hero.eyebrow"
+  titleKey="home.hero.title"
+  subtitleKey="home.hero.subtitle"
+  primaryCtaKey="home.hero.ctaPrimary"
+  primaryCtaRoute="/contact"
+  secondaryCtaKey="home.hero.ctaSecondary"
+  secondaryCtaRoute="/solutions"
+/>
+
+<app-section
+  eyebrowKey="home.why.eyebrow"
+  titleKey="home.why.title"
+  subtitleKey="home.why.subtitle"
+  [centered]="true"
+>
+  <div class="grid grid--3">
+    <app-card icon="🌍" titleKey="home.why.regional.title" descriptionKey="home.why.regional.description" />
+    <app-card icon="🎓" titleKey="home.why.certified.title" descriptionKey="home.why.certified.description" />
+    <app-card icon="🔄" titleKey="home.why.endToEnd.title" descriptionKey="home.why.endToEnd.description" />
+  </div>
+</app-section>
+
+<app-section titleKey="home.solutions.title" subtitleKey="home.solutions.subtitle" [alt]="true" [centered]="true">
+  <div class="grid">
+    @for (solution of solutions(); track solution.id) {
+      <app-card
+        [icon]="solution.icon"
+        [titleKey]="solution.titleKey"
+        [descriptionKey]="solution.descriptionKey"
+        ctaKey="common.learnMore"
+        [ctaRoute]="'/solutions/' + solution.slug"
+      />
+    }
+  </div>
+  <div class="text-center" style="margin-top: 2rem">
+    <app-button variant="outline" route="/solutions">{{ 'common.viewAll' | translate }}</app-button>
+  </div>
+</app-section>
+
+<app-section titleKey="home.industries.title" subtitleKey="home.industries.subtitle" [centered]="true">
+  <div class="grid grid--4">
+    @for (industry of industries(); track industry.id) {
+      <app-card
+        [icon]="industry.icon"
+        [titleKey]="industry.titleKey"
+        [descriptionKey]="industry.descriptionKey"
+      />
+    }
+  </div>
+</app-section>
+
+<app-section titleKey="home.brands.title" subtitleKey="home.brands.subtitle" [alt]="true" [centered]="true">
+  <div class="grid">
+    @for (brand of brands(); track brand.id) {
+      <app-card
+        [titleKey]="brand.titleKey"
+        [descriptionKey]="brand.descriptionKey"
+        ctaKey="common.learnMore"
+        [ctaRoute]="'/brands/' + brand.slug"
+      />
+    }
+  </div>
+</app-section>
+
+<app-section [centered]="true">
+  <div class="cta-banner">
+    <h2>{{ 'home.cta.title' | translate }}</h2>
+    <p>{{ 'home.cta.subtitle' | translate }}</p>
+    <app-button variant="primary" size="lg" route="/contact">
+      {{ 'home.cta.button' | translate }}
+    </app-button>
+  </div>
+</app-section>

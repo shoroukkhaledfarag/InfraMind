@@ -1,0 +1,44 @@
+[
+  {
+    "id": "distribution",
+    "titleKey": "services.distribution.title",
+    "descriptionKey": "services.distribution.description",
+    "icon": "📦",
+    "order": 1
+  },
+  {
+    "id": "consultation",
+    "titleKey": "services.consultation.title",
+    "descriptionKey": "services.consultation.description",
+    "icon": "💡",
+    "order": 2
+  },
+  {
+    "id": "professional",
+    "titleKey": "services.professional.title",
+    "descriptionKey": "services.professional.description",
+    "icon": "⚙️",
+    "order": 3
+  },
+  {
+    "id": "managed",
+    "titleKey": "services.managed.title",
+    "descriptionKey": "services.managed.description",
+    "icon": "🔧",
+    "order": 4
+  },
+  {
+    "id": "channel",
+    "titleKey": "services.channel.title",
+    "descriptionKey": "services.channel.description",
+    "icon": "🤝",
+    "order": 5
+  },
+  {
+    "id": "project-management",
+    "titleKey": "services.projectManagement.title",
+    "descriptionKey": "services.projectManagement.description",
+    "icon": "📋",
+    "order": 6
+  }
+]

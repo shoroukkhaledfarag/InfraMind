@@ -1,0 +1,276 @@
+{
+  "brand": {
+    "tagline": "Intelligent Solutions. Stronger Infrastructure."
+  },
+  "nav": {
+    "main": "Main navigation",
+    "menu": "Toggle menu",
+    "home": "Home",
+    "about": "About",
+    "offerings": "What We Do",
+    "solutions": "Solutions",
+    "industries": "Industries",
+    "brands": "Brands",
+    "services": "Services",
+    "partner": "Partner With Us",
+    "contact": "Contact Us"
+  },
+  "common": {
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "slide": "Slide {{number}}",
+    "carousel": "Carousel",
+    "language": "Language",
+    "learnMore": "Learn More",
+    "viewAll": "View All",
+    "backToHome": "Back to Home",
+    "notFound": "Page not found"
+  },
+  "footer": {
+    "navigation": "Navigation",
+    "contact": "Contact Us",
+    "follow": "Follow Us",
+    "rights": "All rights reserved."
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Enterprise IT Solutions",
+      "title": "Enterprise IT observability and security, delivered for the Middle East.",
+      "subtitle": "InfraMind Technologies partners with leading global vendors to deliver network performance, digital experience, and application security solutions across the region.",
+      "ctaPrimary": "Talk to Us",
+      "ctaSecondary": "Explore Solutions"
+    },
+    "why": {
+      "eyebrow": "Why InfraMind",
+      "title": "Your trusted technology partner in the Middle East",
+      "subtitle": "We combine regional expertise with world-class solutions to help enterprises build resilient, secure infrastructure.",
+      "regional": {
+        "title": "Regional Expertise",
+        "description": "Deep understanding of Middle East market requirements, regulations, and enterprise needs."
+      },
+      "certified": {
+        "title": "Vendor-Certified Specialists",
+        "description": "Our team holds certifications from leading technology vendors, ensuring expert implementation and support."
+      },
+      "endToEnd": {
+        "title": "End-to-End Engagement",
+        "description": "From consultation and design to deployment, managed services, and ongoing support."
+      }
+    },
+    "solutions": {
+      "title": "Our Solutions",
+      "subtitle": "Comprehensive IT observability and security solutions for modern enterprises."
+    },
+    "industries": {
+      "title": "Industries We Serve",
+      "subtitle": "Tailored solutions for the most demanding sectors in the region."
+    },
+    "brands": {
+      "title": "Technology Brands",
+      "subtitle": "We represent and distribute leading global technology brands."
+    },
+    "cta": {
+      "title": "Ready to strengthen your infrastructure?",
+      "subtitle": "Let's discuss how InfraMind can help your organization achieve its technology goals.",
+      "button": "Get in Touch"
+    }
+  },
+  "about": {
+    "hero": {
+      "title": "About InfraMind Technologies",
+      "subtitle": "Egypt-based technology company serving enterprise and financial clients across the Middle East."
+    },
+    "story": {
+      "title": "Our Story",
+      "p1": "InfraMind Technologies was founded with a vision to bridge the gap between global technology innovation and regional enterprise needs. Based in Cairo, Egypt, we serve clients across the Middle East with a focus on IT observability, network performance, and application security.",
+      "p2": "Our team combines deep technical expertise with an understanding of the unique challenges facing enterprises in the region — from regulatory compliance to infrastructure resilience in demanding environments."
+    },
+    "leadership": {
+      "title": "Leadership",
+      "subtitle": "Experienced professionals driving innovation across the region.",
+      "khaled": {
+        "name": "Khaled Hawas",
+        "role": "Founder & Managing Director",
+        "bio": "Khaled Hawas founded InfraMind Technologies with a mission to deliver enterprise-grade IT solutions to the Middle East. With extensive experience in technology distribution and professional services, he leads the company's strategic direction and client relationships."
+      }
+    },
+    "values": {
+      "title": "Our Values",
+      "excellence": {
+        "title": "Excellence",
+        "description": "We deliver the highest standards in every engagement, from consultation to implementation."
+      },
+      "partnership": {
+        "title": "Partnership",
+        "description": "We build lasting relationships with clients, vendors, and channel partners."
+      },
+      "innovation": {
+        "title": "Innovation",
+        "description": "We continuously adopt and deliver cutting-edge technologies that drive business outcomes."
+      }
+    }
+  },
+  "solutions": {
+    "hero": {
+      "title": "Our Solutions",
+      "subtitle": "End-to-end IT observability and security solutions designed for enterprise environments."
+    },
+    "networkPerformance": {
+      "title": "Network & Application Performance",
+      "description": "Monitor, analyze, and optimize network and application performance across your entire infrastructure with real-time visibility and intelligent analytics."
+    },
+    "digitalExperience": {
+      "title": "Digital Experience Monitoring",
+      "description": "Ensure exceptional user experiences by monitoring application performance, availability, and user journeys across all digital channels."
+    },
+    "datacentre": {
+      "title": "Datacentre Solutions",
+      "description": "Comprehensive datacentre monitoring and management solutions for hybrid and multi-cloud environments."
+    },
+    "networkAssurance": {
+      "title": "Network & Service Assurance",
+      "description": "Proactive network assurance and SLA governance to ensure service quality and compliance across your operations."
+    },
+    "appSecurity": {
+      "title": "Application Security Testing",
+      "description": "AI-powered penetration testing and application security assessment to identify vulnerabilities before attackers do."
+    },
+    "detail": {
+      "cta": "Request a Demo",
+      "contact": "Contact Our Team"
+    }
+  },
+  "industries": {
+    "hero": {
+      "title": "Industries We Serve",
+      "subtitle": "Specialized solutions tailored to the unique requirements of key sectors across the Middle East."
+    },
+    "banking": {
+      "title": "Banking & Financial Services",
+      "description": "Mission-critical monitoring and security solutions for banks, insurance companies, and financial institutions with stringent compliance requirements."
+    },
+    "telecom": {
+      "title": "Telecommunications",
+      "description": "Network performance and service assurance solutions for telecom operators managing complex, high-volume infrastructure."
+    },
+    "government": {
+      "title": "Government & Public Sector",
+      "description": "Secure, compliant IT observability solutions for government agencies and public sector organizations."
+    },
+    "enterprise": {
+      "title": "Enterprise",
+      "description": "Scalable IT infrastructure solutions for large enterprises across retail, manufacturing, healthcare, and more."
+    }
+  },
+  "brands": {
+    "hero": {
+      "title": "Technology Brands",
+      "subtitle": "We partner with leading global vendors to bring the best technology solutions to the Middle East."
+    },
+    "cloudmon": {
+      "title": "Cloudmon",
+      "description": "Comprehensive IT observability platform providing real-time monitoring, analytics, and alerting for network and application infrastructure."
+    },
+    "cloudmonAssurance": {
+      "title": "Cloudmon Assurance",
+      "description": "SLA governance and service assurance platform ensuring compliance, quality of service, and proactive issue resolution."
+    },
+    "infiltra": {
+      "title": "Infiltra",
+      "description": "AI-powered penetration testing platform that automates security assessments and identifies vulnerabilities across your application portfolio."
+    },
+    "detail": {
+      "cta": "Learn More About This Brand"
+    }
+  },
+  "services": {
+    "hero": {
+      "title": "Our Services",
+      "subtitle": "Comprehensive professional and managed services to support your technology investments."
+    },
+    "distribution": {
+      "title": "Distribution",
+      "description": "Authorized distribution of leading technology brands across the Middle East region."
+    },
+    "consultation": {
+      "title": "Consultation",
+      "description": "Expert technology consulting to assess needs, design solutions, and plan implementations."
+    },
+    "professional": {
+      "title": "Professional Services",
+      "description": "Skilled implementation, integration, and deployment services delivered by certified specialists."
+    },
+    "managed": {
+      "title": "Managed Services",
+      "description": "Ongoing monitoring, maintenance, and support to ensure optimal performance of your IT infrastructure."
+    },
+    "channel": {
+      "title": "Channel Services",
+      "description": "Partner enablement, training, and support programs for reseller and channel partners."
+    },
+    "projectManagement": {
+      "title": "Project Management",
+      "description": "End-to-end project management ensuring on-time, on-budget delivery of technology initiatives."
+    }
+  },
+  "partner": {
+    "hero": {
+      "title": "Partner With Us",
+      "subtitle": "Join our partner ecosystem and grow your business with leading technology solutions."
+    },
+    "benefits": {
+      "title": "Partner Benefits",
+      "subtitle": "Why partner with InfraMind Technologies.",
+      "portfolio": {
+        "title": "Leading Technology Portfolio",
+        "description": "Access to world-class observability and security solutions from top global vendors."
+      },
+      "support": {
+        "title": "Dedicated Partner Support",
+        "description": "Technical pre-sales support, training, and marketing resources to help you succeed."
+      },
+      "growth": {
+        "title": "Regional Growth Opportunity",
+        "description": "Tap into the rapidly growing Middle East enterprise technology market."
+      }
+    },
+    "form": {
+      "title": "Become a Partner",
+      "subtitle": "Fill out the form below and our partnerships team will be in touch."
+    }
+  },
+  "contact": {
+    "hero": {
+      "title": "Contact Us",
+      "subtitle": "Get in touch with our team to discuss your technology needs."
+    },
+    "info": {
+      "title": "Get in Touch",
+      "email": "Email",
+      "phone": "Phone",
+      "office": "Office"
+    },
+    "form": {
+      "title": "Send Us a Message",
+      "name": "Full Name",
+      "namePlaceholder": "Your full name",
+      "nameRequired": "Name is required",
+      "email": "Email Address",
+      "emailPlaceholder": "your@email.com",
+      "emailRequired": "Valid email is required",
+      "phone": "Phone Number",
+      "phonePlaceholder": "+971 XX XXX XXXX",
+      "company": "Company",
+      "companyPlaceholder": "Your company name",
+      "subject": "Subject",
+      "subjectPlaceholder": "How can we help?",
+      "message": "Message",
+      "messagePlaceholder": "Tell us about your requirements...",
+      "messageRequired": "Message is required",
+      "submit": "Send Message",
+      "success": "Thank you! Your message has been sent successfully.",
+      "error": "Something went wrong. Please try again later."
+    }
+  }
+}

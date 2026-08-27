@@ -1,0 +1,13 @@
+<app-hero titleKey="industries.hero.title" subtitleKey="industries.hero.subtitle" [compact]="true" />
+
+<app-section>
+  <div class="grid grid--2">
+    @for (industry of industries(); track industry.id) {
+      <app-card
+        [icon]="industry.icon"
+        [titleKey]="industry.titleKey"
+        [descriptionKey]="industry.descriptionKey"
+      />
+    }
+  </div>
+</app-section>

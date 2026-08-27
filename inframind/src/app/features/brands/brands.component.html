@@ -1,0 +1,15 @@
+<app-hero titleKey="brands.hero.title" subtitleKey="brands.hero.subtitle" [compact]="true" />
+
+<app-section>
+  <div class="grid">
+    @for (brand of brands(); track brand.id) {
+      <a [routerLink]="['/brands', brand.slug]" class="card-link">
+        <app-card
+          [titleKey]="brand.titleKey"
+          [descriptionKey]="brand.descriptionKey"
+          ctaKey="common.learnMore"
+        />
+      </a>
+    }
+  </div>
+</app-section>

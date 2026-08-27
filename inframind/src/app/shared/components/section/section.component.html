@@ -1,0 +1,20 @@
+<section class="section" [class.section--alt]="alt" [class.section--centered]="centered" [id]="sectionId">
+  <div class="container">
+    @if (titleKey || subtitleKey) {
+      <header class="section__header" [class.text-center]="centered">
+        @if (eyebrowKey) {
+          <span class="section__eyebrow">{{ eyebrowKey | translate }}</span>
+        }
+        @if (titleKey) {
+          <h2 class="section__title">{{ titleKey | translate }}</h2>
+        }
+        @if (subtitleKey) {
+          <p class="section__subtitle">{{ subtitleKey | translate }}</p>
+        }
+      </header>
+    }
+    <div class="section__content">
+      <ng-content />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,16 @@
+<app-hero titleKey="solutions.hero.title" subtitleKey="solutions.hero.subtitle" [compact]="true" />
+
+<app-section>
+  <div class="grid">
+    @for (solution of solutions(); track solution.id) {
+      <a [routerLink]="['/solutions', solution.slug]" class="card-link">
+        <app-card
+          [icon]="solution.icon"
+          [titleKey]="solution.titleKey"
+          [descriptionKey]="solution.descriptionKey"
+          ctaKey="common.learnMore"
+        />
+      </a>
+    }
+  </div>
+</app-section>

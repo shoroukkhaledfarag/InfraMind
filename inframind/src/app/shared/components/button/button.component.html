@@ -1,0 +1,36 @@
+@if (route) {
+  <a [routerLink]="route" [ngClass]="btnClasses" [attr.aria-label]="ariaLabel">
+    <ng-container *ngTemplateOutlet="buttonContent" />
+  </a>
+} @else if (href) {
+  <a
+    [href]="href"
+    [ngClass]="btnClasses"
+    [attr.target]="external ? '_blank' : null"
+    [attr.rel]="external ? 'noopener noreferrer' : null"
+    [attr.aria-label]="ariaLabel"
+  >
+    <ng-container *ngTemplateOutlet="buttonContent" />
+  </a>
+} @else {
+  <button
+    [type]="type"
+    [ngClass]="btnClasses"
+    [disabled]="disabled || loading"
+    [attr.aria-label]="ariaLabel"
+    (click)="clicked.emit($event)"
+  >
+    @if (loading) {
+      <span class="btn__spinner" aria-hidden="true"></span>
+    }
+    <ng-container *ngTemplateOutlet="buttonContent" />
+  </button>
+}
+
+<ng-template #buttonContent>
+  @if (labelKey) {
+    {{ labelKey | translate }}
+  } @else {
+    <ng-content />
+  }
+</ng-template>

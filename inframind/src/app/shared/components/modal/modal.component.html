@@ -1,0 +1,23 @@
+@if (isOpen) {
+  <div class="modal" role="dialog" [attr.aria-labelledby]="titleKey ? 'modal-title' : null" aria-modal="true">
+    <div class="modal__backdrop" (click)="onBackdropClick()" aria-hidden="true"></div>
+    <div class="modal__dialog" #dialog>
+      <div class="modal__header">
+        @if (titleKey) {
+          <h2 id="modal-title" class="modal__title">{{ titleKey | translate }}</h2>
+        }
+        <button
+          type="button"
+          class="modal__close"
+          (click)="close()"
+          [attr.aria-label]="'common.close' | translate"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="modal__body">
+        <ng-content />
+      </div>
+    </div>
+  </div>
+}

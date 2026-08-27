@@ -1,0 +1,13 @@
+<app-hero titleKey="services.hero.title" subtitleKey="services.hero.subtitle" [compact]="true" />
+
+<app-section>
+  <div class="grid">
+    @for (service of services(); track service.id) {
+      <app-card
+        [icon]="service.icon"
+        [titleKey]="service.titleKey"
+        [descriptionKey]="service.descriptionKey"
+      />
+    }
+  </div>
+</app-section>

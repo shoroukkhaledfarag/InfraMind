@@ -1,0 +1,86 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/breakpoints' as *;
+
+.footer {
+  background: $color-primary;
+  color: rgba(255, 255, 255, 0.85);
+  padding: $spacing-xxl 0 $spacing-lg;
+
+  &__grid {
+    display: grid;
+    gap: $spacing-xl;
+    grid-template-columns: 1fr;
+
+    @include tablet-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include desktop-up {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+  }
+
+  &__logo {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    margin-bottom: $spacing-md;
+  }
+
+  &__tagline {
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 280px;
+  }
+
+  &__heading {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $color-background;
+    margin-bottom: $spacing-md;
+  }
+
+  &__link {
+    display: block;
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: $spacing-sm;
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-accent-light;
+    }
+  }
+
+  &__address {
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+  }
+
+  &__social-links {
+    display: flex;
+    gap: $spacing-md;
+  }
+
+  &__social-link {
+    font-size: 0.9375rem;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color $transition-base;
+
+    &:hover {
+      color: $color-accent-light;
+    }
+  }
+
+  &__bottom {
+    margin-top: $spacing-xl;
+    padding-top: $spacing-lg;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}

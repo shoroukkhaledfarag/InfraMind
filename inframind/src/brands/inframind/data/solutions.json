@@ -1,0 +1,42 @@
+[
+  {
+    "id": "network-performance",
+    "slug": "network-performance",
+    "titleKey": "solutions.networkPerformance.title",
+    "descriptionKey": "solutions.networkPerformance.description",
+    "icon": "📡",
+    "order": 1
+  },
+  {
+    "id": "digital-experience",
+    "slug": "digital-experience",
+    "titleKey": "solutions.digitalExperience.title",
+    "descriptionKey": "solutions.digitalExperience.description",
+    "icon": "💻",
+    "order": 2
+  },
+  {
+    "id": "datacentre",
+    "slug": "datacentre",
+    "titleKey": "solutions.datacentre.title",
+    "descriptionKey": "solutions.datacentre.description",
+    "icon": "🏢",
+    "order": 3
+  },
+  {
+    "id": "network-assurance",
+    "slug": "network-assurance",
+    "titleKey": "solutions.networkAssurance.title",
+    "descriptionKey": "solutions.networkAssurance.description",
+    "icon": "🛡️",
+    "order": 4
+  },
+  {
+    "id": "app-security",
+    "slug": "app-security",
+    "titleKey": "solutions.appSecurity.title",
+    "descriptionKey": "solutions.appSecurity.description",
+    "icon": "🔒",
+    "order": 5
+  }
+]

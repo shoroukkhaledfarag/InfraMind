@@ -1,0 +1,65 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img
+          [src]="brandService.logo.mark"
+          [alt]="brandService.companyName"
+          class="footer__logo"
+          width="56"
+          height="56"
+        />
+        <p class="footer__tagline">{{ brandService.taglineKey | translate }}</p>
+      </div>
+
+      <div class="footer__links">
+        <h3 class="footer__heading">{{ 'footer.navigation' | translate }}</h3>
+        <nav [attr.aria-label]="'footer.navigation' | translate">
+          @for (item of navItems(); track item.id) {
+            <a [routerLink]="item.route" class="footer__link">
+              {{ item.labelKey | translate }}
+            </a>
+          }
+        </nav>
+      </div>
+
+      <div class="footer__contact">
+        <h3 class="footer__heading">{{ 'footer.contact' | translate }}</h3>
+        @if (brandService.contact.email) {
+          <a [href]="'mailto:' + brandService.contact.email" class="footer__link">
+            {{ brandService.contact.email }}
+          </a>
+        }
+        @if (brandService.contact.phone) {
+          <a [href]="'tel:' + brandService.contact.phone" class="footer__link">
+            {{ brandService.contact.phone }}
+          </a>
+        }
+        <p class="footer__address">
+          {{ brandService.contact.address }}<br />
+          {{ brandService.contact.city }}, {{ brandService.contact.country }}
+        </p>
+      </div>
+
+      <div class="footer__social">
+        <h3 class="footer__heading">{{ 'footer.follow' | translate }}</h3>
+        <div class="footer__social-links">
+          @if (brandService.social.linkedin) {
+            <a
+              [href]="brandService.social.linkedin"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer__social-link"
+            >
+              LinkedIn
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; {{ currentYear }} {{ brandService.companyName }}. {{ 'footer.rights' | translate }}</p>
+    </div>
+  </div>
+</footer>

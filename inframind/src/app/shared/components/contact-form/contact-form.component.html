@@ -1,0 +1,89 @@
+<form class="contact-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="contact-form__grid">
+    <div class="contact-form__field">
+      <label for="name">{{ 'contact.form.name' | translate }} *</label>
+      <input
+        id="name"
+        type="text"
+        formControlName="name"
+        [placeholder]="'contact.form.namePlaceholder' | translate"
+      />
+      @if (form.get('name')?.invalid && form.get('name')?.touched) {
+        <span class="contact-form__error">{{ 'contact.form.nameRequired' | translate }}</span>
+      }
+    </div>
+
+    <div class="contact-form__field">
+      <label for="email">{{ 'contact.form.email' | translate }} *</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        [placeholder]="'contact.form.emailPlaceholder' | translate"
+      />
+      @if (form.get('email')?.invalid && form.get('email')?.touched) {
+        <span class="contact-form__error">{{ 'contact.form.emailRequired' | translate }}</span>
+      }
+    </div>
+
+    <div class="contact-form__field">
+      <label for="phone">{{ 'contact.form.phone' | translate }}</label>
+      <input
+        id="phone"
+        type="tel"
+        formControlName="phone"
+        [placeholder]="'contact.form.phonePlaceholder' | translate"
+      />
+    </div>
+
+    <div class="contact-form__field">
+      <label for="company">{{ 'contact.form.company' | translate }}</label>
+      <input
+        id="company"
+        type="text"
+        formControlName="company"
+        [placeholder]="'contact.form.companyPlaceholder' | translate"
+      />
+    </div>
+  </div>
+
+  @if (showSubject) {
+    <div class="contact-form__field">
+      <label for="subject">{{ 'contact.form.subject' | translate }}</label>
+      <input
+        id="subject"
+        type="text"
+        formControlName="subject"
+        [placeholder]="'contact.form.subjectPlaceholder' | translate"
+      />
+    </div>
+  }
+
+  <div class="contact-form__field">
+    <label for="message">{{ 'contact.form.message' | translate }} *</label>
+    <textarea
+      id="message"
+      formControlName="message"
+      rows="5"
+      [placeholder]="'contact.form.messagePlaceholder' | translate"
+    ></textarea>
+    @if (form.get('message')?.invalid && form.get('message')?.touched) {
+      <span class="contact-form__error">{{ 'contact.form.messageRequired' | translate }}</span>
+    }
+  </div>
+
+  @if (statusMessage()) {
+    <div
+      class="contact-form__status"
+      [class.contact-form__status--success]="statusSuccess()"
+      [class.contact-form__status--error]="!statusSuccess()"
+      role="alert"
+    >
+      {{ statusMessage() | translate }}
+    </div>
+  }
+
+  <app-button type="submit" variant="primary" [loading]="submitting()" [fullWidth]="fullWidth">
+    {{ submitLabelKey | translate }}
+  </app-button>
+</form>

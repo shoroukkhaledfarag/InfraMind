@@ -1,0 +1,77 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/breakpoints' as *;
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: $radius-lg;
+
+  &__track {
+    display: flex;
+    transition: transform 0.4s ease;
+  }
+
+  &__slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+  }
+
+  &__default-slide {
+    padding: $spacing-xl;
+    text-align: center;
+    background: $color-surface;
+    border-radius: $radius-lg;
+  }
+
+  &__control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-full;
+    background: $color-background;
+    box-shadow: $shadow-md;
+    color: $color-primary;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all $transition-base;
+    z-index: 2;
+
+    &:hover {
+      background: $color-primary;
+      color: $color-background;
+    }
+
+    &--prev {
+      inset-inline-start: $spacing-md;
+    }
+
+    &--next {
+      inset-inline-end: $spacing-md;
+    }
+  }
+
+  &__indicators {
+    display: flex;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding: $spacing-md;
+  }
+
+  &__indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: $radius-full;
+    background: $color-border;
+    transition: all $transition-base;
+    padding: 0;
+
+    &--active {
+      background: $color-secondary;
+      width: 24px;
+    }
+  }
+}

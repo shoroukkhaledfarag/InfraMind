@@ -1,0 +1,83 @@
+<header class="navbar" [class.navbar--open]="mobileMenuOpen()">
+  <div class="container navbar__inner">
+    <a routerLink="/" class="navbar__brand" [attr.aria-label]="brandService.companyName">
+      <img
+        [src]="brandService.logo.full"
+        [alt]="brandService.companyName"
+        class="navbar__logo"
+        width="180"
+        height="40"
+      />
+    </a>
+
+    <nav class="navbar__nav" [attr.aria-label]="'nav.main' | translate">
+      @for (item of navItems(); track item.id) {
+        @if (item.children?.length) {
+          <div
+            class="navbar__group"
+            [class.navbar__group--open]="openDropdownId() === item.id"
+            [class.navbar__group--active]="isGroupActive(item)"
+            (click)="$event.stopPropagation()"
+          >
+            <button
+              type="button"
+              class="navbar__link navbar__link--trigger"
+              [attr.aria-expanded]="openDropdownId() === item.id"
+              [attr.aria-haspopup]="true"
+              (click)="toggleDropdown(item.id, $event)"
+            >
+              {{ item.labelKey | translate }}
+              <span class="navbar__chevron" aria-hidden="true"></span>
+            </button>
+
+            <div class="navbar__dropdown">
+              @for (child of item.children; track child.id) {
+                <a
+                  [routerLink]="child.route"
+                  routerLinkActive="navbar__dropdown-link--active"
+                  class="navbar__dropdown-link"
+                  (click)="closeMenus()"
+                >
+                  {{ child.labelKey | translate }}
+                </a>
+              }
+            </div>
+          </div>
+        } @else if (item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="navbar__link--active"
+            [routerLinkActiveOptions]="item.route === '/' ? homeLinkOptions : defaultLinkOptions"
+            class="navbar__link"
+            (click)="closeMenus()"
+          >
+            {{ item.labelKey | translate }}
+          </a>
+        }
+      }
+    </nav>
+
+    <div class="navbar__actions">
+      <app-language-switcher />
+      <a
+        routerLink="/contact"
+        routerLinkActive="navbar__cta--active"
+        class="navbar__cta"
+        (click)="closeMenus()"
+      >
+        {{ 'nav.contact' | translate }}
+      </a>
+      <button
+        type="button"
+        class="navbar__toggle hide-desktop"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        [attr.aria-label]="'nav.menu' | translate"
+      >
+        <span class="navbar__toggle-bar"></span>
+        <span class="navbar__toggle-bar"></span>
+        <span class="navbar__toggle-bar"></span>
+      </button>
+    </div>
+  </div>
+</header>

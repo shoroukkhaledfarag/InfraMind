@@ -1,0 +1,28 @@
+@use '../../../../styles/variables' as *;
+
+.lang-switcher {
+  display: inline-flex;
+  background: $color-surface;
+  border-radius: $radius-full;
+  padding: 2px;
+  border: 1px solid $color-border;
+
+  &__btn {
+    padding: $spacing-xs $spacing-sm;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border-radius: $radius-full;
+    color: $color-text-muted;
+    transition: all $transition-base;
+    min-width: 40px;
+
+    &--active {
+      background: $color-primary;
+      color: $color-background;
+    }
+
+    &:hover:not(&--active) {
+      color: $color-text;
+    }
+  }
+}

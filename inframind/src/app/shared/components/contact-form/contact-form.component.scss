@@ -1,0 +1,75 @@
+@use '../../../../styles/variables' as *;
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+
+  &__grid {
+    display: grid;
+    gap: $spacing-md;
+    grid-template-columns: 1fr;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+
+    label {
+      font-weight: 500;
+      font-size: 0.875rem;
+      color: $color-text;
+    }
+
+    input,
+    textarea {
+      padding: $spacing-sm $spacing-md;
+      border: 1px solid $color-border;
+      border-radius: $radius-md;
+      background: $color-background;
+      color: $color-text;
+      transition: border-color $transition-base;
+
+      &:focus {
+        outline: none;
+        border-color: $color-secondary;
+        box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.1);
+      }
+
+      &::placeholder {
+        color: $color-text-muted;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+  }
+
+  &__error {
+    font-size: 0.8125rem;
+    color: $color-error;
+  }
+
+  &__status {
+    padding: $spacing-md;
+    border-radius: $radius-md;
+    font-size: 0.9375rem;
+
+    &--success {
+      background: rgba(22, 163, 74, 0.1);
+      color: $color-success;
+    }
+
+    &--error {
+      background: rgba(220, 38, 38, 0.1);
+      color: $color-error;
+    }
+  }
+}
