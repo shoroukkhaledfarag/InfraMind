@@ -35,7 +35,7 @@ jobs:
         run: npm ci
 
       - name: Build Angular
-        run: npm run build
+        run: npx ng build --base-href /InfraMind/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
