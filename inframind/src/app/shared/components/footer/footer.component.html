@@ -36,8 +36,7 @@
           </a>
         }
         <p class="footer__address">
-          {{ brandService.contact.address }}<br />
-          {{ brandService.contact.city }}, {{ brandService.contact.country }}
+          {{ brandService.contact.addressKey | translate }}
         </p>
       </div>
 
@@ -51,7 +50,7 @@
               rel="noopener noreferrer"
               class="footer__social-link"
             >
-              LinkedIn
+              LinkedIn <span class="flip-rtl" aria-hidden="true">↗</span>
             </a>
           }
         </div>
@@ -59,7 +58,7 @@
     </div>
 
     <div class="footer__bottom">
-      <p>&copy; {{ currentYear }} {{ brandService.companyName }}. {{ 'footer.rights' | translate }}</p>
+      <p>{{ 'footer.legal' | translate: { year: currentYear } }}</p>
     </div>
   </div>
 </footer>

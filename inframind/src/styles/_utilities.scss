@@ -3,18 +3,22 @@
 
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1360px;
   margin-inline: auto;
   padding-inline: $spacing-md;
 
   @include tablet-up {
-    padding-inline: $spacing-xl;
+    padding-inline: 2.5rem;
+  }
+
+  @include desktop-up {
+    padding-inline: 5rem;
   }
 }
 
 .grid {
   display: grid;
-  gap: $spacing-lg;
+  gap: 14px;
   grid-template-columns: 1fr;
 
   @include tablet-up {
@@ -103,5 +107,153 @@
 [dir='rtl'] {
   .flip-rtl {
     transform: scaleX(-1);
+  }
+}
+
+// Line icon from public/design, coloured with currentColor: <span class="icon" style="--icon: url(design/globe.svg)"></span>
+.icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+// 5 cards as 2 + 3 (first row wider), used for solutions
+.grid--featured {
+  @include desktop-up {
+    grid-template-columns: repeat(6, 1fr);
+
+    > * {
+      grid-column: span 2;
+    }
+
+    > :nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+
+    // Six items: two even rows of three instead of 2 + 3 + 1
+    &:has(> :nth-child(6)) > * {
+      grid-column: span 2;
+    }
+  }
+
+  // Tablet: two per row
+  @include tablet-up {
+    @media (max-width: 1023px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+// Alternate navy shade on every second dark card (industries)
+.grid--alt-dark > :nth-child(even) .card--dark {
+  background: #103353;
+}
+
+// Fade-in on scroll (see RevealDirective)
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+
+  &--in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Cards in a grid appear one after another
+@for $i from 2 through 6 {
+  .grid > :nth-child(#{$i}).reveal,
+  .stagger > :nth-child(#{$i}).reveal {
+    --reveal-delay: #{($i - 1) * 90}ms;
+  }
+}
+
+// Shared layout for the Contact, Request a Demo and Partner pages: info panel + form card
+.contact-grid {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  @media (min-width: 1024px) { grid-template-columns: 1fr 2.15fr; }
+}
+.contact-info {
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  background: #0b2947;
+  border: 1px solid #2a506f;
+  color: #fff;
+  h2 { color: #fff; margin: 1rem 0 0; font-size: 2rem; }
+}
+.contact-info__eyebrow { color: #9cebc2; }
+.contact-info__map {
+  margin-top: 4px;
+  color: #83f0ba !important;
+  font-weight: 700;
+}
+
+.contact-info__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 22px;
+  margin-top: 22px;
+  border-top: 1px solid #2a506f;
+  strong { color: #9cebc2; font-size: 0.875rem; }
+  a, span { color: #fff; line-height: 1.5; }
+  a:hover { text-decoration: underline; }
+}
+.contact-card {
+  padding: 30px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  h2 { margin: 1rem 0 1.5rem; font-size: 2rem; }
+}
+.contact-grid > * {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .contact-info,
+  .contact-card {
+    padding: 20px;
+
+    h2 {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+// Keyboard users: "Skip to main content" appears on first Tab
+.skip-link {
+  position: absolute;
+  top: -60px;
+  inset-inline-start: 16px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #092440;
+  color: #fff;
+  font-weight: 700;
+  transition: top 0.2s ease;
+
+  &:focus {
+    top: 12px;
+  }
+}
+
+#main:focus {
+  outline: none;
+}
+
+// Focus ring on dark backgrounds
+.hero, .footer, .cta, .leader-band, .contact-info, .sol__card--dark, .sol__expert, .office__panel, .sector--core {
+  :focus-visible {
+    outline-color: #83f0ba;
   }
 }

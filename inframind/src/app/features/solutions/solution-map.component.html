@@ -1,0 +1,43 @@
+<section class="map">
+  <div class="container">
+    <header class="map__head" appReveal>
+      <h2>{{ 'solutions.map.title' | translate }}</h2>
+      <p>{{ 'solutions.map.subtitle' | translate }}</p>
+    </header>
+
+    <div class="map__diagram" appReveal style="--reveal-delay: 120ms">
+      <div class="map__layer map__layer--top">{{ 'solutions.map.top' | translate }}</div>
+
+      <div class="map__wires" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="map__pillars">
+        @for (pillar of pillars(); track pillar.key) {
+          <div class="map__pillar">
+            <span class="map__icon">
+              <span class="icon" [style.--icon]="'url(design/' + pillar.icon + '.svg)'"></span>
+            </span>
+            <h3>{{ 'solutions.map.' + pillar.key + '.title' | translate }}</h3>
+            <p>{{ 'solutions.map.' + pillar.key + '.text' | translate }}</p>
+
+            <ul class="map__solutions">
+              @for (s of pillar.solutions; track s.id) {
+                <li><a [routerLink]="['/solutions', s.slug]">{{ s.titleKey | translate }}</a></li>
+              }
+            </ul>
+
+            @if (pillar.product; as product) {
+              <a class="map__product" [routerLink]="['/brands', product.slug]">{{ product.titleKey | translate }}</a>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="map__wires" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="map__layer map__layer--base">
+        <img src="design/mark.svg" alt="" width="22" height="22" />
+        {{ 'solutions.map.base' | translate }}
+      </div>
+    </div>
+  </div>
+</section>

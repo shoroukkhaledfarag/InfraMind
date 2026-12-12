@@ -1,8 +1,34 @@
-<app-hero titleKey="contact.hero.title" subtitleKey="contact.hero.subtitle" [compact]="true" />
+<app-hero eyebrowKey="labels.company" titleKey="contact.hero.title" subtitleKey="contact.hero.subtitle" [compact]="true" icon="users" />
 
-<app-section>
+<app-section [alt]="true">
   <div class="contact-grid">
-    <div class="contact-form-wrapper">
+    <aside class="contact-info" appReveal>
+      <span class="eyebrow contact-info__eyebrow">{{ 'labels.location' | translate }}</span>
+      <h2>{{ 'contact.info.title' | translate }}</h2>
+      @if (brand.contact.email) {
+        <div class="contact-info__item">
+          <strong>{{ 'contact.info.email' | translate }}</strong>
+          <a [href]="'mailto:' + brand.contact.email">{{ brand.contact.email }}</a>
+        </div>
+      }
+      @if (brand.contact.phone) {
+        <div class="contact-info__item">
+          <strong>{{ 'contact.info.phone' | translate }}</strong>
+          <a [href]="'tel:' + brand.contact.phone">{{ brand.contact.phone }}</a>
+        </div>
+      }
+      <div class="contact-info__item">
+        <strong>{{ 'contact.info.office' | translate }}</strong>
+        <span>{{ 'brand.legalName' | translate }}</span>
+        <span>{{ brand.contact.addressKey | translate }}</span>
+        @if (brand.contact.mapUrl) {
+          <a class="contact-info__map" [href]="brand.contact.mapUrl" target="_blank" rel="noopener">{{ 'contact.info.map' | translate }} ↗</a>
+        }
+      </div>
+    </aside>
+
+    <div class="contact-card" appReveal style="--reveal-delay: 120ms">
+      <span class="eyebrow">{{ 'labels.contactForm' | translate }}</span>
       <h2>{{ 'contact.form.title' | translate }}</h2>
       <app-contact-form />
     </div>

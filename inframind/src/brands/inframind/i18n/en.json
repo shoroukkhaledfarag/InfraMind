@@ -1,6 +1,8 @@
 {
   "brand": {
-    "tagline": "Intelligent Solutions. Stronger Infrastructure."
+    "tagline": "Intelligent Solutions. Stronger Infrastructure.",
+    "legalName": "Inframind Technologies LLC",
+    "address": "Office 3-6, 7 Makram Ebeid Street, 6th Floor, Nasr City, Cairo, Egypt"
   },
   "nav": {
     "main": "Main navigation",
@@ -25,13 +27,15 @@
     "learnMore": "Learn More",
     "viewAll": "View All",
     "backToHome": "Back to Home",
-    "notFound": "Page not found"
+    "notFound": "Page not found",
+    "skip": "Skip to main content"
   },
   "footer": {
     "navigation": "Navigation",
     "contact": "Contact Us",
     "follow": "Follow Us",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "legal": "© {{year}} Inframind Technologies LLC · Commercial Registration No. 304282 · All rights reserved."
   },
   "home": {
     "hero": {
@@ -39,7 +43,8 @@
       "title": "Enterprise IT observability and security, delivered for the Middle East.",
       "subtitle": "InfraMind Technologies partners with leading global vendors to deliver network performance, digital experience, and application security solutions across the region.",
       "ctaPrimary": "Talk to Us",
-      "ctaSecondary": "Explore Solutions"
+      "ctaSecondary": "Explore Solutions",
+      "titleAccent": "the Middle East."
     },
     "why": {
       "eyebrow": "Why InfraMind",
@@ -83,8 +88,8 @@
     },
     "story": {
       "title": "Our Story",
-      "p1": "InfraMind Technologies was founded with a vision to bridge the gap between global technology innovation and regional enterprise needs. Based in Cairo, Egypt, we serve clients across the Middle East with a focus on IT observability, network performance, and application security.",
-      "p2": "Our team combines deep technical expertise with an understanding of the unique challenges facing enterprises in the region — from regulatory compliance to infrastructure resilience in demanding environments."
+      "p1": "InfraMind Technologies is a technology solutions and distribution company based in Egypt, serving enterprise and financial-sector clients across the Middle East. We partner with world-class technology vendors to bring observability, security, and IT/OT convergence solutions to the country — backed by hands-on consulting, deployment, and managed services.",
+      "p2": "Founded by a team with more than a century of combined experience leading enterprise IT functions at major regional institutions, InfraMind bridges the gap between global technology platforms and the practical realities of deploying them in complex, regulated environments."
     },
     "leadership": {
       "title": "Leadership",
@@ -92,7 +97,7 @@
       "khaled": {
         "name": "Khaled Hawas",
         "role": "Founder & Managing Director",
-        "bio": "Khaled Hawas founded InfraMind Technologies with a mission to deliver enterprise-grade IT solutions to the Middle East. With extensive experience in technology distribution and professional services, he leads the company's strategic direction and client relationships."
+        "bio": "Khaled Hawas, Founder & Managing Director, has held senior IT leadership roles including Group CIO and SVP – IT Head at leading regional institutions, among them the Dubai Financial Market and Mashreqbank. He holds an MSc in Data Analytics from the Rochester Institute of Technology and a BEng from Cairo University."
       }
     },
     "values": {
@@ -109,6 +114,13 @@
         "title": "Innovation",
         "description": "We continuously adopt and deliver cutting-edge technologies that drive business outcomes."
       }
+    },
+    "office": {
+      "title": "Our Office",
+      "subtitle": "Visit us at our head office in Cairo.",
+      "city": "Cairo",
+      "head": "Head Office",
+      "mapTitle": "Map of the InfraMind office in Nasr City, Cairo"
     }
   },
   "solutions": {
@@ -118,27 +130,125 @@
     },
     "networkPerformance": {
       "title": "Network & Application Performance",
-      "description": "Monitor, analyze, and optimize network and application performance across your entire infrastructure with real-time visibility and intelligent analytics."
+      "description": "Monitor, analyze, and optimize network and application performance across your entire infrastructure with real-time visibility and intelligent analytics.",
+      "problem": "Performance issues in applications and networks often surface first as customer complaints, after the damage is done.",
+      "capabilities": [
+        "Full-stack visibility across applications and infrastructure in production",
+        "Real-time network and application performance analytics",
+        "Intelligent alerting that points to the root cause"
+      ],
+      "outcomes": [
+        "Issues surface before your customers notice them",
+        "Faster troubleshooting across teams",
+        "Better uptime for business-critical services"
+      ]
     },
     "digitalExperience": {
       "title": "Digital Experience Monitoring",
-      "description": "Ensure exceptional user experiences by monitoring application performance, availability, and user journeys across all digital channels."
+      "description": "Ensure exceptional user experiences by monitoring application performance, availability, and user journeys across all digital channels.",
+      "problem": "Dashboards can look healthy while real users struggle with slow or failing web and mobile journeys.",
+      "capabilities": [
+        "Real user experience monitoring across web and mobile",
+        "End-to-end tracing from the user back to the root cause",
+        "Availability and journey monitoring for digital channels"
+      ],
+      "outcomes": [
+        "See your service the way your customers do",
+        "Less time to find and fix experience issues",
+        "Higher satisfaction on digital channels"
+      ]
     },
     "datacentre": {
-      "title": "Datacentre Solutions",
-      "description": "Comprehensive datacentre monitoring and management solutions for hybrid and multi-cloud environments."
+      "title": "Data Centre Solutions",
+      "description": "Comprehensive data centre monitoring and management solutions for hybrid and multi-cloud environments.",
+      "problem": "Everything depends on the infrastructure layer, yet physical and virtual estates are often monitored in silos.",
+      "capabilities": [
+        "Monitoring for physical and virtual infrastructure",
+        "Visibility across hybrid and multi-cloud environments",
+        "Capacity and health tracking for data centre assets"
+      ],
+      "outcomes": [
+        "One view of the infrastructure everything runs on",
+        "Fewer unplanned outages",
+        "Better-informed capacity planning"
+      ]
     },
     "networkAssurance": {
       "title": "Network & Service Assurance",
-      "description": "Proactive network assurance and SLA governance to ensure service quality and compliance across your operations."
+      "description": "Proactive network assurance and SLA governance to ensure service quality and compliance across your operations.",
+      "problem": "SLA performance is often tracked manually after the fact, when breaches have already affected customers.",
+      "capabilities": [
+        "SLA governance for business-critical services",
+        "Synthetic transaction monitoring",
+        "Proactive breach detection"
+      ],
+      "outcomes": [
+        "Performance commitments enforced automatically",
+        "Problems caught before SLAs are breached",
+        "Transaction-level view of business application health"
+      ]
     },
     "appSecurity": {
       "title": "Application Security Testing",
-      "description": "AI-powered penetration testing and application security assessment to identify vulnerabilities before attackers do."
+      "description": "AI-powered penetration testing and application security assessment to identify vulnerabilities before attackers do.",
+      "problem": "Annual penetration tests leave long gaps while web applications and APIs change every week.",
+      "capabilities": [
+        "Continuous, AI-driven penetration testing for web applications and APIs",
+        "Attack surface discovery and validated real-world impact",
+        "Evidence-backed, audit-ready findings"
+      ],
+      "outcomes": [
+        "Real vulnerabilities found before attackers find them",
+        "Reporting in hours, not weeks",
+        "Stronger evidence for audits and compliance"
+      ]
     },
     "detail": {
       "cta": "Request a Demo",
       "contact": "Contact Our Team"
+    },
+    "buildingAutomation": {
+      "title": "Building & Home Automation",
+      "description": "Smart building and home automation solutions that connect lighting, climate, access control and energy systems for comfort, security and efficiency.",
+      "problem": "Lighting, climate, access and energy systems often run separately, wasting energy and making buildings harder to manage.",
+      "capabilities": [
+        "Integrated control of lighting, climate and access",
+        "Energy monitoring and automation",
+        "Central management for buildings and homes"
+      ],
+      "outcomes": [
+        "Lower energy use",
+        "More comfortable, secure spaces",
+        "Simpler day-to-day building operations"
+      ]
+    },
+    "template": {
+      "problem": "The challenge",
+      "capabilities": "Key capabilities",
+      "industries": "Industries",
+      "product": "The product behind it",
+      "productLink": "View product",
+      "outcomes": "Expected outcomes",
+      "expertTitle": "Talk to an expert",
+      "expertText": "Tell us about your environment and we'll show you how this works for your organisation."
+    },
+    "map": {
+      "title": "How it fits together",
+      "subtitle": "Observability, service assurance and security testing give one picture of your services, delivered and supported by one regional partner.",
+      "top": "Your applications, networks and digital services",
+      "observability": {
+        "title": "Observability",
+        "text": "See how applications, networks and infrastructure perform."
+      },
+      "assurance": {
+        "title": "Service assurance",
+        "text": "Keep service levels on track, automatically."
+      },
+      "security": {
+        "title": "Security testing",
+        "text": "Find and prove real vulnerabilities, continuously."
+      },
+      "base": "InfraMind: consulting, deployment and managed services"
     }
   },
   "industries": {
@@ -148,20 +258,45 @@
     },
     "banking": {
       "title": "Banking & Financial Services",
-      "description": "Mission-critical monitoring and security solutions for banks, insurance companies, and financial institutions with stringent compliance requirements."
+      "description": "Our core focus, including retail and corporate banking, and specialty finance.",
+      "points": [
+        "Availability",
+        "Application performance",
+        "Vulnerability testing",
+        "Compliance",
+        "Business continuity"
+      ]
     },
     "telecom": {
       "title": "Telecommunications",
-      "description": "Network performance and service assurance solutions for telecom operators managing complex, high-volume infrastructure."
+      "description": "Network and service assurance at scale for operators running complex, high-volume infrastructure.",
+      "points": [
+        "SLA monitoring",
+        "Fault detection",
+        "Service quality"
+      ]
     },
     "government": {
       "title": "Government & Public Sector",
-      "description": "Secure, compliant IT observability solutions for government agencies and public sector organizations."
+      "description": "Solutions built for compliance-heavy, security-conscious environments.",
+      "points": [
+        "Security testing",
+        "Compliance",
+        "Infrastructure visibility"
+      ]
     },
     "enterprise": {
-      "title": "Enterprise",
-      "description": "Scalable IT infrastructure solutions for large enterprises across retail, manufacturing, healthcare, and more."
-    }
+      "title": "Large Enterprises",
+      "description": "Large corporates with complex, hybrid IT estates.",
+      "points": [
+        "Hybrid & multi-cloud monitoring",
+        "Digital experience",
+        "Data centre operations"
+      ]
+    },
+    "intro": "We work primarily with organisations where uptime, compliance, and data integrity are not optional.",
+    "coreFocus": "Core focus",
+    "focusLabel": "What we help with"
   },
   "brands": {
     "hero": {
@@ -237,8 +372,24 @@
     },
     "form": {
       "title": "Become a Partner",
-      "subtitle": "Fill out the form below and our partnerships team will be in touch."
-    }
+      "subtitle": "Fill out the form below and our partnerships team will be in touch.",
+      "submit": "Become a Partner",
+      "subject": "Partnership enquiry",
+      "region": "Region / Countries",
+      "regionPlaceholder": "e.g. Egypt, Saudi Arabia",
+      "clientBase": "Client Base",
+      "clientBasePlaceholder": "Select your main clients",
+      "clientOptions": [
+        "Banking & Financial Services",
+        "Telecommunications",
+        "Government & Public Sector",
+        "Large Enterprises",
+        "Mixed / other"
+      ],
+      "message": "About Your Business",
+      "messagePlaceholder": "Tell us about your company and the clients you serve."
+    },
+    "intro": "Are you a reseller, consultancy, or technology advisor looking to bring best-in-class observability and security platforms to your clients? InfraMind Technologies partners with organisations across the region to extend the reach of the platforms we represent."
   },
   "contact": {
     "hero": {
@@ -249,7 +400,8 @@
       "title": "Get in Touch",
       "email": "Email",
       "phone": "Phone",
-      "office": "Office"
+      "office": "Office",
+      "map": "View on Google Maps"
     },
     "form": {
       "title": "Send Us a Message",
@@ -260,17 +412,52 @@
       "emailPlaceholder": "your@email.com",
       "emailRequired": "Valid email is required",
       "phone": "Phone Number",
-      "phonePlaceholder": "+971 XX XXX XXXX",
+      "phonePlaceholder": "+20 XX XXXX XXXX",
       "company": "Company",
       "companyPlaceholder": "Your company name",
       "subject": "Subject",
       "subjectPlaceholder": "How can we help?",
-      "message": "Message",
+      "message": "Your Requirement",
       "messagePlaceholder": "Tell us about your requirements...",
       "messageRequired": "Message is required",
       "submit": "Send Message",
       "success": "Thank you! Your message has been sent successfully.",
-      "error": "Something went wrong. Please try again later."
+      "error": "Something went wrong. Please try again later.",
+      "interest": "Area of Interest",
+      "interestPlaceholder": "Select a solution",
+      "interestOther": "Other / not sure",
+      "honeypot": "Leave this field empty"
     }
+  },
+  "labels": {
+    "solution": "Solution",
+    "sector": "Sector",
+    "vendor": "Vendor",
+    "value": "Value",
+    "service": "Service",
+    "partners": "Technology partners",
+    "company": "Company",
+    "portfolio": "Portfolio",
+    "ourStory": "The company",
+    "leadership": "Leadership",
+    "howWeWork": "How we work",
+    "contactForm": "Contact form",
+    "location": "Cairo / Egypt"
+  },
+  "demo": {
+    "hero": {
+      "title": "Request a Demo",
+      "subtitle": "See how our solutions work in your environment. Tell us what you'd like to see and our specialists will arrange a tailored demo."
+    },
+    "formTitle": "Book your demo",
+    "submit": "Request Demo",
+    "subject": "Demo request",
+    "whyTitle": "What to expect",
+    "points": [
+      "A walkthrough tailored to your environment",
+      "Time with a certified specialist",
+      "Clear next steps, with no obligation"
+    ],
+    "messagePlaceholder": "Which systems or challenges should the demo cover?"
   }
 }

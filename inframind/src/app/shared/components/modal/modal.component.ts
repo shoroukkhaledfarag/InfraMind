@@ -9,7 +9,7 @@ import {
   OnChanges,
   SimpleChanges,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DOCUMENT } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
@@ -28,9 +28,11 @@ export class ModalComponent implements OnChanges {
 
   @Output() closed = new EventEmitter<void>();
 
+  private readonly document = inject(DOCUMENT);
+
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['isOpen']) {
-      document.body.style.overflow = this.isOpen ? 'hidden' : '';
+      this.document.body.style.overflow = this.isOpen ? 'hidden' : '';
     }
   }
 
@@ -48,7 +50,7 @@ export class ModalComponent implements OnChanges {
   }
 
   close(): void {
-    document.body.style.overflow = '';
+    this.document.body.style.overflow = '';
     this.closed.emit();
   }
 }

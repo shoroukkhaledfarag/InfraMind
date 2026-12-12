@@ -1,13 +1,32 @@
-<app-hero titleKey="industries.hero.title" subtitleKey="industries.hero.subtitle" [compact]="true" />
+<app-hero titleKey="industries.hero.title" subtitleKey="industries.hero.subtitle" [compact]="true" icon="bank" />
 
 <app-section>
-  <div class="grid grid--2">
-    @for (industry of industries(); track industry.id) {
-      <app-card
-        [icon]="industry.icon"
-        [titleKey]="industry.titleKey"
-        [descriptionKey]="industry.descriptionKey"
-      />
+  <p class="sectors-intro" appReveal>{{ 'industries.intro' | translate }}</p>
+
+  <div class="sectors stagger">
+    @for (industry of industries(); track industry.id; let first = $first) {
+      <article class="sector" [class.sector--core]="first" appReveal>
+        <div class="sector__head">
+          <span class="sector__icon">
+            <span class="icon" [style.--icon]="'url(design/' + industry.icon + '.svg)'"></span>
+          </span>
+          @if (first) {
+            <span class="sector__badge">{{ 'industries.coreFocus' | translate }}</span>
+          }
+        </div>
+
+        <h2 class="sector__title">{{ industry.titleKey | translate }}</h2>
+        <p class="sector__text">{{ industry.descriptionKey | translate }}</p>
+
+        <span class="sector__label">{{ 'industries.focusLabel' | translate }}</span>
+        <ul class="sector__points">
+          @for (point of industry.titleKey.replace('.title', '.points') | translate | asArray; track point) {
+            <li>{{ point }}</li>
+          }
+        </ul>
+      </article>
     }
   </div>
 </app-section>
+
+<app-cta-banner />

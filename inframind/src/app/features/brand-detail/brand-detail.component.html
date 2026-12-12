@@ -1,13 +1,12 @@
 @if (brand(); as b) {
-  <app-hero [titleKey]="b.titleKey" [subtitleKey]="b.descriptionKey" [compact]="true" />
+  <app-hero
 
-  <app-section [centered]="true">
-    @if (b.logo) {
-      <img [src]="b.logo" [alt]="b.titleKey | translate" class="brand-logo" />
-    }
-    <p class="detail-description">{{ b.descriptionKey | translate }}</p>
-    <app-button variant="primary" route="/contact">
-      {{ 'brands.detail.cta' | translate }}
-    </app-button>
-  </app-section>
+    [titleKey]="b.titleKey"
+    [subtitleKey]="b.descriptionKey"
+    primaryCtaKey="solutions.detail.cta"
+    [primaryCtaRoute]="['/request-demo', b.slug]"
+    [icon]="b.icon ?? 'network'"
+    [compact]="true"
+  />
+  <app-cta-banner />
 }

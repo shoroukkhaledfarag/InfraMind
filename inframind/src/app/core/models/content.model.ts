@@ -13,6 +13,10 @@ export interface SolutionItem {
   descriptionKey: string;
   icon: string;
   order: number;
+  /** Slug of the brand (product) behind this solution */
+  brand?: string;
+  /** Industry ids this solution is most relevant to */
+  industries?: string[];
 }
 
 export interface IndustryItem {
@@ -30,6 +34,7 @@ export interface BrandItem {
   titleKey: string;
   descriptionKey: string;
   logo?: string;
+  icon?: string;
   order: number;
 }
 

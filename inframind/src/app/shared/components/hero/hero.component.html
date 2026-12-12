@@ -1,33 +1,52 @@
 <section class="hero" [class.hero--compact]="compact">
-  <div class="hero__background" aria-hidden="true"></div>
-  <div class="container hero__content">
-    @if (eyebrowKey) {
-      <span class="hero__eyebrow">{{ eyebrowKey | translate }}</span>
-    }
-    <h1 class="hero__title">{{ titleKey | translate }}</h1>
-    @if (subtitleKey) {
-      <p class="hero__subtitle">{{ subtitleKey | translate }}</p>
-    }
-    @if (primaryCtaKey || secondaryCtaKey) {
-      <div class="hero__actions">
-        @if (primaryCtaKey) {
-          <app-button
-            variant="primary"
-            size="lg"
-            [route]="primaryCtaRoute"
-            [labelKey]="primaryCtaKey"
-          />
+  <div class="container hero__inner">
+    <div class="hero__content">
+      @if (eyebrowKey) {
+        <span class="hero__eyebrow">
+          @if (!compact) {
+            <img src="design/hero-dot.svg" alt="" width="6" height="6" />
+          }
+          {{ eyebrowKey | translate }}
+        </span>
+      }
+      <h1 class="hero__title">
+        @for (word of (titleKey | translate) | heroWords: (accentKey ? (accentKey | translate) : ''); track $index) {
+          <span class="hero__word" [class.hero__word--accent]="word.accent" [style.--i]="$index">{{ word.text }}</span>{{ ' ' }}
         }
-        @if (secondaryCtaKey) {
-          <app-button
-            variant="outline"
-            size="lg"
-            [route]="secondaryCtaRoute"
-            [labelKey]="secondaryCtaKey"
-          />
-        }
+      </h1>
+      @if (subtitleKey) {
+        <p class="hero__subtitle">{{ subtitleKey | translate }}</p>
+      }
+      @if (primaryCtaKey || secondaryCtaKey) {
+        <div class="hero__actions">
+          @if (primaryCtaKey) {
+            <app-button variant="primary" size="lg" [route]="primaryCtaRoute" [labelKey]="primaryCtaKey" />
+          }
+          @if (secondaryCtaKey) {
+            <app-button
+              [variant]="compact ? 'outline' : 'secondary'"
+              size="lg"
+              [route]="secondaryCtaRoute"
+              [labelKey]="secondaryCtaKey"
+            />
+          }
+        </div>
+      }
+      <ng-content />
+    </div>
+
+    @if (compact && logo3d) {
+      <app-logo-3d class="hero__logo3d" />
+    } @else if (compact) {
+      <div class="hero__motif" aria-hidden="true">
+        <img class="hero__motif-lines" src="design/motif-lines.svg" alt="" width="306" height="176" />
+        <img class="hero__motif-dots" src="design/motif-ring.svg" alt="" width="312" height="145" />
+        <span class="hero__motif-icon icon" [style.--icon]="'url(design/' + icon + '.svg)'"></span>
+      </div>
+    } @else {
+      <div class="hero__art" aria-hidden="true">
+        <img src="design/hero-infra.svg" alt="" width="560" height="426" />
       </div>
     }
-    <ng-content />
   </div>
 </section>

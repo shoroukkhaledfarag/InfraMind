@@ -6,15 +6,14 @@
   top: 0;
   z-index: 100;
   background: $color-background;
-  border-bottom: 1px solid $color-border;
-  box-shadow: $shadow-sm;
+  border-bottom: 1px solid #e3ebf2;
 
   &__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: $spacing-md;
-    min-height: 64px;
+    min-height: 75px;
   }
 
   &__brand {
@@ -33,7 +32,7 @@
   &__nav {
     display: none;
     align-items: center;
-    gap: $spacing-lg;
+    gap: 34px;
 
     @include desktop-up {
       display: flex;
@@ -41,9 +40,9 @@
   }
 
   &__link {
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: $color-text-muted;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $color-primary;
     transition: color $transition-base;
     white-space: nowrap;
     background: none;
@@ -60,15 +59,15 @@
     &--trigger {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 8px;
     }
   }
 
   &__chevron {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
     transform: rotate(45deg) translateY(-1px);
     transition: transform $transition-base;
   }
@@ -114,9 +113,9 @@
     display: block;
     padding: $spacing-sm $spacing-md;
     border-radius: $radius-sm;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: $color-text-muted;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $color-primary;
     transition: background $transition-base, color $transition-base;
 
     &:hover,
@@ -129,19 +128,20 @@
   &__actions {
     display: flex;
     align-items: center;
-    gap: $spacing-md;
+    gap: 18px;
   }
 
   &__cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: $spacing-sm $spacing-lg;
-    border-radius: $radius-md;
-    background: $color-gradient;
-    color: $color-background;
-    font-size: 0.875rem;
-    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: $radius-sm;
+    background: $color-primary-light;
+    color: #fff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 20px;
     white-space: nowrap;
     transition: opacity $transition-base, transform $transition-base;
 
@@ -151,8 +151,7 @@
     }
 
     &:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
+      background: #0f3a70;
     }
 
     &--active {
@@ -241,5 +240,17 @@
 @include desktop-up {
   .navbar__group--open .navbar__dropdown {
     display: block;
+  }
+}
+
+// Small phones: logo, language and menu only; Contact Us lives in the menu
+@media (max-width: 479px) {
+  .navbar__logo {
+    height: 34px;
+    max-width: 140px;
+  }
+
+  .navbar__actions > .navbar__cta {
+    display: none;
   }
 }

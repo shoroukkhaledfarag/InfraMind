@@ -1,0 +1,128 @@
+@use '../../../../styles/variables' as *;
+@use '../../../../styles/breakpoints' as *;
+
+.office {
+  padding: 4.5rem 0;
+  background: #fff;
+
+  &__head {
+    margin-bottom: 2rem;
+
+    p {
+      margin-top: 0.5rem;
+      color: $color-text-muted;
+    }
+  }
+
+  &__panel {
+    display: grid;
+    overflow: hidden;
+    border-radius: 14px;
+    background: linear-gradient(138deg, #071c33 0%, #10395c 91%);
+    box-shadow: 0 24px 48px rgba(9, 36, 64, 0.16);
+
+    @include desktop-up {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 2.25rem;
+    color: #fff;
+
+    h3 {
+      margin-top: 0.5rem;
+      font-size: 1.5rem;
+      color: #fff;
+    }
+  }
+
+  &__city {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: $color-accent;
+    color: $color-primary;
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+
+  &__legal {
+    color: #9cebc2;
+    font-weight: 700;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    margin: 0.5rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid #2a506f;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      line-height: 1.55;
+      color: #d7e3ee;
+    }
+
+    .icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: #91e3f8;
+    }
+
+    a {
+      color: #fff;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+  }
+
+  &__at {
+    flex-shrink: 0;
+    width: 24px;
+    text-align: center;
+    font-weight: 800;
+    color: #91e3f8;
+  }
+
+  &__directions {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 1rem;
+    font-weight: 800;
+    color: $color-accent;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  &__map {
+    min-height: 320px;
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      border: 0;
+    }
+
+    @include desktop-up {
+      min-height: 420px;
+    }
+  }
+}

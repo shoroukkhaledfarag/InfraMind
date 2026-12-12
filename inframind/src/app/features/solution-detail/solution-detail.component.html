@@ -1,16 +1,86 @@
 @if (solution(); as sol) {
-  <app-hero [titleKey]="sol.titleKey" [subtitleKey]="sol.descriptionKey" [compact]="true" />
+  <app-hero
+    [titleKey]="sol.titleKey"
+    [subtitleKey]="sol.descriptionKey"
+    primaryCtaKey="solutions.detail.cta"
+    [primaryCtaRoute]="['/request-demo', sol.slug]"
+    [icon]="sol.icon"
+    [compact]="true"
+  />
 
-  <app-section [centered]="true">
-    <div class="detail-icon">{{ sol.icon }}</div>
-    <p class="detail-description">{{ sol.descriptionKey | translate }}</p>
-    <div class="detail-actions">
-      <app-button variant="primary" route="/contact">
-        {{ 'solutions.detail.cta' | translate }}
-      </app-button>
-      <app-button variant="outline" route="/contact">
-        {{ 'solutions.detail.contact' | translate }}
-      </app-button>
+  @let key = sol.titleKey.replace('.title', '');
+
+  <section class="sol">
+    <div class="container sol__stack">
+      <!-- The challenge -->
+      <div class="sol__challenge" appReveal>
+        <span class="eyebrow">{{ 'solutions.template.problem' | translate }}</span>
+        <p>{{ key + '.problem' | translate }}</p>
+      </div>
+
+      <!-- Capabilities and outcomes -->
+      <div class="sol__pair">
+        <div class="sol__card" appReveal>
+          <h2>{{ 'solutions.template.capabilities' | translate }}</h2>
+          <ul class="sol__list">
+            @for (item of key + '.capabilities' | translate | asArray; track item) {
+              <li><span class="sol__check" aria-hidden="true">✓</span>{{ item }}</li>
+            }
+          </ul>
+        </div>
+
+        <div class="sol__card sol__card--dark" appReveal style="--reveal-delay: 120ms">
+          <h2>{{ 'solutions.template.outcomes' | translate }}</h2>
+          <ul class="sol__list">
+            @for (item of key + '.outcomes' | translate | asArray; track item) {
+              <li><span class="sol__check flip-rtl" aria-hidden="true">→</span>{{ item }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <!-- Industries and product -->
+      <div class="sol__pair">
+        <div class="sol__card" appReveal>
+          <h2>{{ 'solutions.template.industries' | translate }}</h2>
+          <div class="sol__chips">
+            @for (industry of industries(); track industry.id) {
+              <a class="sol__chip" routerLink="/industries">
+                <span class="icon" [style.--icon]="'url(design/' + industry.icon + '.svg)'"></span>
+                {{ industry.titleKey | translate }}
+              </a>
+            }
+          </div>
+        </div>
+
+        @if (product(); as p) {
+          <a class="sol__card sol__product" [routerLink]="['/brands', p.slug]" appReveal style="--reveal-delay: 120ms">
+            <h2>{{ 'solutions.template.product' | translate }}</h2>
+            <div class="sol__product-row">
+              <span class="sol__product-icon">
+                <span class="icon" [style.--icon]="'url(design/' + (p.icon ?? 'network') + '.svg)'"></span>
+              </span>
+              <div>
+                <strong>{{ p.titleKey | translate }}</strong>
+                <p>{{ p.descriptionKey | translate }}</p>
+              </div>
+            </div>
+            <span class="sol__more">{{ 'solutions.template.productLink' | translate }} <span class="flip-rtl">→</span></span>
+          </a>
+        }
+      </div>
+
+      <!-- Talk to an expert -->
+      <div class="sol__expert" appReveal>
+        <div>
+          <h2>{{ 'solutions.template.expertTitle' | translate }}</h2>
+          <p>{{ 'solutions.template.expertText' | translate }}</p>
+        </div>
+        <div class="sol__expert-actions">
+          <app-button variant="primary" size="lg" [route]="['/request-demo', sol.slug]" labelKey="solutions.detail.cta" />
+          <app-button variant="outline" size="lg" route="/contact" labelKey="nav.contact" />
+        </div>
+      </div>
     </div>
-  </app-section>
+  </section>
 }

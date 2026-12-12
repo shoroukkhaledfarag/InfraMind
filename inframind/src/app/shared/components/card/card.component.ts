@@ -1,12 +1,14 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
-import { ButtonComponent } from '../button/button.component';
+import { RouterLink } from '@angular/router';
+import { RevealDirective } from '../../directives/reveal.directive';
 
 @Component({
   selector: 'app-card',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, ButtonComponent],
+  imports: [CommonModule, TranslatePipe, RouterLink],
+  hostDirectives: [RevealDirective],
   templateUrl: './card.component.html',
   styleUrl: './card.component.scss',
 })
@@ -16,8 +18,10 @@ export class CardComponent {
   @Input() icon = '';
   @Input() image = '';
   @Input() imageAlt = '';
-  @Input() ctaKey = '';
+  /** When set, the whole card links here */
   @Input() ctaRoute = '';
-  @Input() ctaVariant: 'primary' | 'secondary' | 'outline' | 'ghost' = 'outline';
-  @Input() clickable = false;
+  @Input() tagKey = '';
+  @Input() tagNumber = '';
+  @Input() dark = false;
+  @Input() iconTone: 'blue' | 'green' = 'blue';
 }

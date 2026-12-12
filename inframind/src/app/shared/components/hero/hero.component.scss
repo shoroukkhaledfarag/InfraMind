@@ -2,87 +2,311 @@
 @use '../../../../styles/breakpoints' as *;
 
 .hero {
-  position: relative;
-  padding: $spacing-xxl 0;
-  min-height: 60vh;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
+  background: linear-gradient(129deg, #071c33 0%, #0b2f50 90%);
+  color: #fff;
+  padding: 3rem 0;
 
-  @include tablet-up {
-    padding: calc($spacing-xxl * 2) 0;
-    min-height: 70vh;
+  @include desktop-up {
+    padding: 4rem 0;
   }
 
   &--compact {
-    min-height: auto;
-    padding: $spacing-xxl 0;
+    background: linear-gradient(138deg, #071c33 0%, #10395c 91%);
+    padding: 4rem 0;
 
-    @include tablet-up {
-      padding: calc($spacing-xxl * 1.5) 0;
+    @include desktop-up {
+      display: flex;
+      align-items: center;
+      min-height: 420px;
+      padding: 5rem 0;
     }
   }
 
-  &__background {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 50%, $color-secondary 100%);
-    opacity: 0.95;
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
 
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 20% 80%, rgba(40, 167, 69, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(0, 119, 204, 0.2) 0%, transparent 50%);
+    .hero--compact & {
+      gap: 60px;
     }
   }
 
   &__content {
-    position: relative;
-    z-index: 1;
-    color: $color-background;
-    max-width: 800px;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 21px;
+
+    .hero--compact & {
+      gap: 13px;
+    }
   }
 
   &__eyebrow {
-    display: inline-block;
-    font-size: 0.875rem;
-    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 11px;
+    border: 1px solid #3a617a;
+    border-radius: 30px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 17px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: $color-accent-light;
-    margin-bottom: $spacing-md;
+    color: #a8f5cc;
+
+    .hero--compact & {
+      padding: 0;
+      border: 0;
+      letter-spacing: 0.12em;
+      color: #9cebc2;
+    }
   }
 
   &__title {
-    color: $color-background;
-    margin-bottom: $spacing-lg;
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2.25rem, 5vw, 3.875rem);
+    line-height: 1.1;
+
+    .hero--compact & {
+      font-size: clamp(2rem, 4.5vw, 3.5625rem);
+    }
   }
 
   &__subtitle {
-    font-size: clamp(1rem, 2.5vw, 1.25rem);
-    color: rgba(255, 255, 255, 0.85);
-    margin-bottom: $spacing-xl;
-    max-width: 600px;
-    line-height: 1.7;
+    margin: 0;
+    max-width: 700px;
+    font-size: 1.0625rem;
+    line-height: 26px;
+    color: #c4d8ea;
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: $spacing-md;
+    gap: 10px;
+  }
 
-    .btn--outline {
-      color: $color-background;
-      border-color: $color-background;
+  // Home illustration
+  &__art {
+    display: none;
+    flex-shrink: 0;
 
-      &:hover:not(:disabled) {
-        background: $color-background;
-        color: $color-primary;
-      }
+    @include desktop-up {
+      display: block;
     }
+
+    img {
+      width: 560px;
+      max-width: 42vw;
+      height: auto;
+    }
+  }
+
+  // Compact hero: 3D logo
+  &__logo3d {
+    display: none;
+    flex-shrink: 0;
+    margin: -40px 40px;
+
+    @include desktop-up {
+      display: block;
+    }
+  }
+
+  // Compact hero network motif
+  &__motif {
+    display: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 330px;
+    height: 206px;
+    scale: 1.3;
+    margin-inline: 40px;
+
+    @include desktop-up {
+      display: block;
+    }
+  }
+
+  &__motif-lines {
+    position: absolute;
+    inset: 7.28% 3.64%;
+    width: 92.72%;
+    height: 85.44%;
+  }
+
+  &__motif-dots {
+    position: absolute;
+    inset: 5.83% 2.73% auto;
+    width: 94.54%;
+    height: 70.38%;
+  }
+
+  &__motif-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    transform: translate(-50%, -50%);
+    color: #c0f7f3;
+  }
+}
+
+// ---- Motion: slow 3D float, tilt on hover ----
+.hero__motif,
+.hero__art {
+  perspective: 800px;
+}
+
+.hero__motif-lines,
+.hero__motif-dots,
+.hero__motif-icon,
+.hero__art img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s ease;
+}
+
+// Green dots drift in 3D, slightly out of step with the lines
+.hero__motif-dots {
+  animation: hero-float 6s ease-in-out infinite;
+}
+
+.hero__motif-lines {
+  animation: hero-float 6s ease-in-out infinite reverse;
+}
+
+.hero__motif-icon {
+  animation: hero-pulse 3s ease-in-out infinite;
+}
+
+.hero__art img {
+  animation: hero-float 7s ease-in-out infinite;
+}
+
+// Hover anywhere on the hero: graphics tilt towards the viewer and glow
+.hero:hover {
+  .hero__motif-dots {
+    transform: rotateX(18deg) rotateY(-14deg) translateZ(30px);
+    filter: drop-shadow(0 0 6px rgba(119, 231, 190, 0.8));
+  }
+
+  .hero__motif-lines {
+    transform: rotateX(18deg) rotateY(-14deg);
+  }
+
+  .hero__motif-icon {
+    transform: translate(-50%, -50%) scale(1.25);
+    filter: drop-shadow(0 0 8px rgba(192, 247, 243, 0.9));
+  }
+
+  .hero__art img {
+    transform: rotateX(10deg) rotateY(-10deg) scale(1.03);
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.35));
+  }
+}
+
+[dir='rtl'] .hero:hover :is(.hero__motif-dots, .hero__motif-lines) {
+  transform: rotateX(18deg) rotateY(14deg);
+}
+
+// Loops use the separate rotate/translate/scale properties so they combine with the hover transform
+@keyframes hero-float {
+  0%,
+  100% {
+    rotate: x 0deg;
+    translate: 0 0;
+  }
+  50% {
+    rotate: 1 -0.75 0 8deg;
+    translate: 0 -6px;
+  }
+}
+
+@keyframes hero-pulse {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  50% {
+    scale: 1.1;
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__motif-lines,
+  .hero__motif-dots,
+  .hero__motif-icon,
+  .hero__art img {
+    animation: none;
+    transition: none;
+  }
+}
+
+// ---- Headline intro: words rise in one after another, then the rest follows ----
+.hero__word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
+  animation: hero-word-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 100ms);
+
+  &--accent {
+    color: $color-accent;
+  }
+}
+
+.hero__eyebrow,
+.hero__subtitle,
+.hero__actions {
+  opacity: 0;
+  animation: hero-fade-up 0.7s ease forwards;
+}
+
+.hero__eyebrow {
+  animation-delay: 0s;
+}
+
+.hero__subtitle {
+  animation-delay: 0.55s;
+}
+
+.hero__actions {
+  animation-delay: 0.75s;
+}
+
+@keyframes hero-word-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__word,
+  .hero__eyebrow,
+  .hero__subtitle,
+  .hero__actions {
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 }

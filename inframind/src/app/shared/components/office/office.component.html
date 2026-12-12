@@ -1,0 +1,57 @@
+<section class="office">
+  <div class="container">
+    <header class="office__head" appReveal>
+      <h2>{{ 'about.office.title' | translate }}</h2>
+      <p>{{ 'about.office.subtitle' | translate }}</p>
+    </header>
+
+    <div class="office__panel" appReveal style="--reveal-delay: 120ms">
+      <div class="office__info">
+        <span class="office__city">
+          <span class="icon" style="--icon: url(design/pin.svg)"></span>
+          {{ 'about.office.city' | translate }}
+        </span>
+
+        <h3>{{ 'about.office.head' | translate }}</h3>
+        <p class="office__legal">{{ 'brand.legalName' | translate }}</p>
+
+        <ul class="office__list">
+          <li>
+            <span class="icon" style="--icon: url(design/pin.svg)"></span>
+            <span>{{ brand.contact.addressKey | translate }}</span>
+          </li>
+          @if (brand.contact.email) {
+            <li>
+              <span class="office__at" aria-hidden="true">&#64;</span>
+              <a [href]="'mailto:' + brand.contact.email">{{ brand.contact.email }}</a>
+            </li>
+          }
+          @if (brand.contact.phone) {
+            <li>
+              <span class="office__at" aria-hidden="true">☏</span>
+              <a [href]="'tel:' + brand.contact.phone" dir="ltr">{{ brand.contact.phone }}</a>
+            </li>
+          }
+        </ul>
+
+        @if (brand.contact.mapUrl) {
+          <a class="office__directions" [href]="brand.contact.mapUrl" target="_blank" rel="noopener">
+            {{ 'contact.info.map' | translate }} ↗
+          </a>
+        }
+      </div>
+
+      @if (mapEmbed) {
+        <div class="office__map">
+          <iframe
+            [src]="mapEmbed"
+            [title]="'about.office.mapTitle' | translate"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      }
+    </div>
+  </div>
+</section>

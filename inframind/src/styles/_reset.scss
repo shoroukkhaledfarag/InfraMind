@@ -12,6 +12,14 @@ html {
   scroll-behavior: smooth;
 }
 
+// Never let a wide element make the whole page scroll sideways on phones.
+// "clip" (unlike "hidden") keeps the sticky navbar working.
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
   min-height: 100vh;
   font-family: $font-family;

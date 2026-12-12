@@ -1,13 +1,16 @@
 @use '../../../../styles/variables' as *;
 
 .contact-form {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: $spacing-lg;
+  gap: 18px;
+  align-items: flex-start;
 
   &__grid {
+    width: 100%;
     display: grid;
-    gap: $spacing-md;
+    gap: 18px 14px;
     grid-template-columns: 1fr;
 
     @media (min-width: 768px) {
@@ -18,19 +21,21 @@
   &__field {
     display: flex;
     flex-direction: column;
-    gap: $spacing-xs;
+    gap: 8px;
+    width: 100%;
 
     label {
-      font-weight: 500;
+      font-weight: 700;
       font-size: 0.875rem;
-      color: $color-text;
+      color: $color-primary;
     }
 
     input,
+    select,
     textarea {
-      padding: $spacing-sm $spacing-md;
-      border: 1px solid $color-border;
-      border-radius: $radius-md;
+      padding: 10px 13px;
+      border: 1px solid #b7c7d6;
+      border-radius: 4px;
       background: $color-background;
       color: $color-text;
       transition: border-color $transition-base;
@@ -38,7 +43,7 @@
       &:focus {
         outline: none;
         border-color: $color-secondary;
-        box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.1);
+        box-shadow: 0 0 0 3px rgba(7, 99, 164, 0.12);
       }
 
       &::placeholder {
@@ -52,12 +57,23 @@
     }
   }
 
+  &__trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    opacity: 0;
+    pointer-events: none;
+  }
+
   &__error {
     font-size: 0.8125rem;
     color: $color-error;
   }
 
   &__status {
+    width: 100%;
     padding: $spacing-md;
     border-radius: $radius-md;
     font-size: 0.9375rem;

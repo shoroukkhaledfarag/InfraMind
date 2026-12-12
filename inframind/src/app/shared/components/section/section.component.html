@@ -1,9 +1,14 @@
 <section class="section" [class.section--alt]="alt" [class.section--centered]="centered" [id]="sectionId">
   <div class="container">
-    @if (titleKey || subtitleKey) {
-      <header class="section__header" [class.text-center]="centered">
+    @if (titleKey || subtitleKey || eyebrowKey) {
+      <header class="section__header" appReveal>
         @if (eyebrowKey) {
-          <span class="section__eyebrow">{{ eyebrowKey | translate }}</span>
+          <span class="eyebrow">
+            @if (index) {
+              {{ index }} /
+            }
+            {{ eyebrowKey | translate }}
+          </span>
         }
         @if (titleKey) {
           <h2 class="section__title">{{ titleKey | translate }}</h2>

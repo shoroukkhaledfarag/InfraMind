@@ -1,4 +1,5 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
 import { brandConfig } from '@core/config/active-brand';
@@ -15,6 +16,9 @@ export interface LanguageOption {
 export class LanguageService {
   private readonly translate = inject(TranslateService);
   private readonly storageKey = `${brandConfig.id}-language`;
+  private readonly document = inject(DOCUMENT);
+  /** False while prerendering at build time (no address bar or local storage there) */
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly languages: LanguageOption[] = [
     { code: 'en', label: 'EN', direction: 'ltr' },
@@ -24,8 +28,10 @@ export class LanguageService {
   readonly defaultLanguage: SupportedLanguage = 'en';
 
   async initialize(): Promise<void> {
-    const saved = localStorage.getItem(this.storageKey) as SupportedLanguage | null;
-    const initial = saved && this.isSupported(saved) ? saved : this.defaultLanguage;
+    // ?lang=ar in the address wins (used by hreflang links and shared Arabic links), then the saved choice
+    const fromUrl = this.isBrowser ? new URLSearchParams(window.location.search).get('lang') : null;
+    const saved = this.isBrowser ? localStorage.getItem(this.storageKey) : null;
+    const initial = [fromUrl, saved].find((l): l is SupportedLanguage => !!l && this.isSupported(l)) ?? this.defaultLanguage;
     await this.setLanguage(initial);
   }
 
@@ -44,11 +50,11 @@ export class LanguageService {
     }
 
     await firstValueFrom(this.translate.use(lang));
-    localStorage.setItem(this.storageKey, lang);
+    if (this.isBrowser) localStorage.setItem(this.storageKey, lang);
 
     const option = this.getLanguageOption(lang);
-    document.documentElement.lang = lang;
-    document.documentElement.dir = option?.direction ?? 'ltr';
+    this.document.documentElement.lang = lang;
+    this.document.documentElement.dir = option?.direction ?? 'ltr';
   }
 
   toggleLanguage(): void {

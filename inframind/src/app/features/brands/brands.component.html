@@ -1,15 +1,17 @@
-<app-hero titleKey="brands.hero.title" subtitleKey="brands.hero.subtitle" [compact]="true" />
+<app-hero titleKey="brands.hero.title" subtitleKey="brands.hero.subtitle" [compact]="true" icon="cloud" />
 
-<app-section>
+<app-section [alt]="true">
   <div class="grid">
-    @for (brand of brands(); track brand.id) {
-      <a [routerLink]="['/brands', brand.slug]" class="card-link">
-        <app-card
-          [titleKey]="brand.titleKey"
-          [descriptionKey]="brand.descriptionKey"
-          ctaKey="common.learnMore"
-        />
-      </a>
+    @for (brand of brands(); track brand.id; let i = $index) {
+      <app-card
+        [icon]="brand.icon ?? ''"
+        iconTone="green"
+        [titleKey]="brand.titleKey"
+        [descriptionKey]="brand.descriptionKey"
+        [ctaRoute]="'/brands/' + brand.slug"
+      />
     }
   </div>
 </app-section>
+
+<app-cta-banner />

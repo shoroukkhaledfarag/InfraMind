@@ -4,39 +4,80 @@
     "slug": "network-performance",
     "titleKey": "solutions.networkPerformance.title",
     "descriptionKey": "solutions.networkPerformance.description",
-    "icon": "📡",
-    "order": 1
+    "icon": "network",
+    "order": 1,
+    "brand": "cloudmon",
+    "industries": [
+      "banking",
+      "telecom",
+      "enterprise"
+    ]
   },
   {
     "id": "digital-experience",
     "slug": "digital-experience",
     "titleKey": "solutions.digitalExperience.title",
     "descriptionKey": "solutions.digitalExperience.description",
-    "icon": "💻",
-    "order": 2
+    "icon": "screen",
+    "order": 2,
+    "brand": "cloudmon",
+    "industries": [
+      "banking",
+      "telecom",
+      "enterprise"
+    ]
   },
   {
-    "id": "datacentre",
-    "slug": "datacentre",
+    "id": "data-centre",
+    "slug": "data-centre",
     "titleKey": "solutions.datacentre.title",
     "descriptionKey": "solutions.datacentre.description",
-    "icon": "🏢",
-    "order": 3
+    "icon": "server",
+    "order": 3,
+    "brand": "cloudmon",
+    "industries": [
+      "banking",
+      "government",
+      "enterprise"
+    ]
   },
   {
     "id": "network-assurance",
     "slug": "network-assurance",
     "titleKey": "solutions.networkAssurance.title",
     "descriptionKey": "solutions.networkAssurance.description",
-    "icon": "🛡️",
-    "order": 4
+    "icon": "pulse",
+    "order": 4,
+    "brand": "cloudmon-assurance",
+    "industries": [
+      "telecom",
+      "banking"
+    ]
   },
   {
     "id": "app-security",
     "slug": "app-security",
     "titleKey": "solutions.appSecurity.title",
     "descriptionKey": "solutions.appSecurity.description",
-    "icon": "🔒",
-    "order": 5
+    "icon": "shield",
+    "order": 5,
+    "brand": "infiltra",
+    "industries": [
+      "banking",
+      "government",
+      "enterprise"
+    ]
+  },
+  {
+    "id": "building-automation",
+    "slug": "building-automation",
+    "titleKey": "solutions.buildingAutomation.title",
+    "descriptionKey": "solutions.buildingAutomation.description",
+    "icon": "building",
+    "order": 6,
+    "industries": [
+      "government",
+      "enterprise"
+    ]
   }
 ]

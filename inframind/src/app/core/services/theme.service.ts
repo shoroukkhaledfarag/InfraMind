@@ -1,17 +1,19 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { ThemeConfig } from '@core/models';
 import { themeConfig } from '@core/config/active-brand';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly config: ThemeConfig = themeConfig;
+  private readonly document = inject(DOCUMENT);
 
   get config$(): ThemeConfig {
     return this.config;
   }
 
   applyTheme(): void {
-    const root = document.documentElement;
+    const root = this.document.documentElement;
     const { colors, typography, borderRadius, spacing } = this.config;
 
     Object.entries(colors).forEach(([key, value]) => {

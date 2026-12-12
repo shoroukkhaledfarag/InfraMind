@@ -2,27 +2,36 @@
 
 .lang-switcher {
   display: inline-flex;
-  background: $color-surface;
-  border-radius: $radius-full;
-  padding: 2px;
-  border: 1px solid $color-border;
+  align-items: center;
+  gap: 7px;
+  padding: 0 2px;
+
+  &__globe {
+    width: 18px;
+    height: 18px;
+    color: $color-primary;
+  }
 
   &__btn {
-    padding: $spacing-xs $spacing-sm;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    border-radius: $radius-full;
-    color: $color-text-muted;
-    transition: all $transition-base;
-    min-width: 40px;
+    padding: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 18px;
+    color: #576b81;
 
-    &--active {
-      background: $color-primary;
-      color: $color-background;
+    &--ar {
+      font-family: 'Noto Sans Arabic', sans-serif;
+      font-size: 0.875rem;
     }
 
-    &:hover:not(&--active) {
-      color: $color-text;
+    &--active,
+    &:hover {
+      color: $color-primary;
     }
+  }
+
+  &__sep {
+    font-size: 0.6875rem;
+    color: #576b81;
   }
 }

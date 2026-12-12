@@ -1,9 +1,12 @@
 export interface BrandContact {
   email?: string;
   phone?: string;
-  address: string;
-  city: string;
-  country: string;
+  /** Translation key for the office address, so each language shows its own version */
+  addressKey: string;
+  /** Optional Google Maps link to the office */
+  mapUrl?: string;
+  /** Optional address searched on Google Maps for the embedded office map */
+  mapQuery?: string;
 }
 
 export interface BrandSocial {

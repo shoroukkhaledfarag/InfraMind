@@ -1,0 +1,7 @@
+# Internal documents must never be committed to this public repository
+# (copy drafts, contracts, registry extracts, chat screenshots)
+*.docx
+*.doc
+*.pdf
+*.xlsx
+WhatsApp*

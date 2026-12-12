@@ -1,33 +1,45 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import {
   HeroComponent,
   SectionComponent,
   CardComponent,
   ButtonComponent,
+  CtaBannerComponent,
+  RevealDirective,
 } from '@shared/components';
 import { ContentService } from '@core/services/content.service';
-import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, TranslatePipe, HeroComponent, SectionComponent, CardComponent, ButtonComponent],
+  imports: [CommonModule, RouterLink, TranslatePipe, HeroComponent, SectionComponent, CardComponent, ButtonComponent, CtaBannerComponent, RevealDirective],
   templateUrl: './home.component.html',
   styles: `
-    .grid--3 {
-      @media (min-width: 768px) { grid-template-columns: repeat(3, 1fr); }
+    .vendor-strip {
+      background: #f2f6fa;
+      border-bottom: 1px solid #e3ebf2;
+      padding: 22px 0;
     }
-    .cta-banner {
-      text-align: center;
-      padding: 3rem 2rem;
-      background: var(--color-gradient);
-      border-radius: var(--radius-lg);
-      color: white;
-      h2 { color: white; margin-bottom: 1rem; }
-      p { color: rgba(255,255,255,0.85); margin-bottom: 1.5rem; max-width: 500px; margin-inline: auto; }
+    .vendor-strip__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 28px;
     }
+    .vendor-strip__label { font-size: 0.625rem; color: #43586e; }
+    .vendor-strip__names {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 28px;
+      a { font-size: 1rem; font-weight: 700; color: #1d3a57; }
+      a:hover { color: var(--color-secondary); }
+    }
+    .view-all { margin-top: 2rem; }
   `,
 })
 export class HomeComponent {
@@ -35,4 +47,8 @@ export class HomeComponent {
   readonly solutions = toSignal(this.contentService.getSolutions(), { initialValue: [] });
   readonly industries = toSignal(this.contentService.getIndustries(), { initialValue: [] });
   readonly brands = toSignal(this.contentService.getBrands(), { initialValue: [] });
+
+  pad(i: number): string {
+    return String(i + 1).padStart(2, '0');
+  }
 }

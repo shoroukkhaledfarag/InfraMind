@@ -2,50 +2,44 @@
 @use '../../../../styles/breakpoints' as *;
 
 .section {
-  padding: $spacing-xxl 0;
+  padding: 3rem 0;
+  background: $color-background;
 
   @include tablet-up {
-    padding: calc($spacing-xxl * 1.5) 0;
+    padding: 66px 0;
   }
 
   &--alt {
     background: $color-surface;
   }
 
-  &--centered {
-    text-align: center;
-  }
-
   &__header {
-    margin-bottom: $spacing-xl;
-    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 2rem;
 
     .section--centered & {
-      margin-inline: auto;
+      text-align: center;
+      align-items: center;
     }
-  }
-
-  &__eyebrow {
-    display: inline-block;
-    font-size: 0.875rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: $color-secondary;
-    margin-bottom: $spacing-sm;
   }
 
   &__title {
-    margin-bottom: $spacing-md;
+    margin: 0;
+    line-height: 1.1;
   }
 
   &__subtitle {
-    font-size: 1.125rem;
-    color: $color-text-muted;
-    max-width: 600px;
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 26px;
+  }
+}
 
-    .section--centered & {
-      margin-inline: auto;
-    }
+// Phones: less vertical space between sections
+@media (max-width: 767px) {
+  .section {
+    padding: 2.5rem 0;
   }
 }

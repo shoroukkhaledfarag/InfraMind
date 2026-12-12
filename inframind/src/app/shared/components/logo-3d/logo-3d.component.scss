@@ -1,0 +1,163 @@
+// Tile size, gap and height
+$s: 50px;
+$gap: 14px;
+$h: 22px;
+
+:host {
+  display: block;
+  width: 320px;
+  height: 330px;
+}
+
+.logo3d {
+  --spread: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  perspective: 900px;
+
+  &:hover {
+    --spread: 8px;
+  }
+}
+
+// Follows the pointer
+.logo3d__tilt {
+  transform: rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease-out;
+}
+
+// Isometric view of the logo plane, slowly swaying
+.logo3d__scene {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform: rotateX(24deg) rotateY(-14deg) rotateZ(45deg);
+  transform-style: preserve-3d;
+  animation: logo-sway 9s ease-in-out infinite alternate;
+}
+
+.logo3d__shadow {
+  position: absolute;
+  left: -110px;
+  top: -110px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(131, 240, 186, 0.22) 0%, rgba(7, 99, 164, 0.12) 45%, transparent 70%);
+  transform: translateZ(-30px);
+}
+
+// One box: positioned on the grid, its body floats up and down
+.tile {
+  position: absolute;
+  left: calc(var(--col) * (#{$s} + #{$gap} + var(--spread)) - #{$s} / 2);
+  top: calc(var(--row) * (#{$s} + #{$gap} + var(--spread)) - #{$s} / 2);
+  width: $s;
+  height: $s;
+  transform-style: preserve-3d;
+  transition: left 0.5s ease, top 0.5s ease;
+}
+
+.tile__body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: tile-float 3.6s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.tile__face {
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  &--top {
+    width: $s;
+    height: $s;
+    border-radius: 8px;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c) 70%, #fff) 0%, var(--c) 60%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+    transform: translateZ($h);
+  }
+
+  // Facing the viewer (bottom-left edge)
+  &--front {
+    width: $s;
+    height: $h;
+    border-radius: 0 0 4px 4px;
+    background: color-mix(in srgb, var(--c) 68%, #04121f);
+    transform-origin: top;
+    transform: translateY($s) rotateX(90deg);
+  }
+
+  // Facing the viewer (bottom-right edge)
+  &--side {
+    width: $h;
+    height: $s;
+    border-radius: 0 4px 4px 0;
+    background: color-mix(in srgb, var(--c) 52%, #04121f);
+    transform-origin: left;
+    transform: translateX($s) rotateY(-90deg);
+  }
+}
+
+// Small round dots around the diamond
+.dot {
+  position: absolute;
+  left: calc(var(--x) * (#{$s} + #{$gap} + var(--spread)) - var(--d) * #{$s} / 2);
+  top: calc(var(--y) * (#{$s} + #{$gap} + var(--spread)) - var(--d) * #{$s} / 2);
+  width: calc(var(--d) * #{$s});
+  height: calc(var(--d) * #{$s});
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--c) 60%, #fff), var(--c));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent);
+  transform: translateZ(10px);
+  transition: left 0.5s ease, top 0.5s ease;
+  animation: dot-float 3s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes tile-float {
+  0%,
+  100% {
+    transform: translateZ(0);
+  }
+  50% {
+    transform: translateZ(16px);
+  }
+}
+
+@keyframes dot-float {
+  0%,
+  100% {
+    transform: translateZ(10px);
+  }
+  50% {
+    transform: translateZ(26px);
+  }
+}
+
+@keyframes logo-sway {
+  from {
+    transform: rotateX(20deg) rotateY(-20deg) rotateZ(45deg);
+  }
+  to {
+    transform: rotateX(30deg) rotateY(-6deg) rotateZ(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo3d__scene,
+  .tile__body,
+  .dot {
+    animation: none;
+  }
+
+  .logo3d__tilt {
+    transform: none;
+  }
+}

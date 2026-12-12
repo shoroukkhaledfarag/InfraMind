@@ -5,7 +5,8 @@
     "titleKey": "brands.cloudmon.title",
     "descriptionKey": "brands.cloudmon.description",
     "logo": "brands/inframind/assets/logo.png",
-    "order": 1
+    "order": 1,
+    "icon": "cloud"
   },
   {
     "id": "cloudmon-assurance",
@@ -13,7 +14,8 @@
     "titleKey": "brands.cloudmonAssurance.title",
     "descriptionKey": "brands.cloudmonAssurance.description",
     "logo": "brands/inframind/assets/logo.png",
-    "order": 2
+    "order": 2,
+    "icon": "pulse"
   },
   {
     "id": "infiltra",
@@ -21,6 +23,7 @@
     "titleKey": "brands.infiltra.title",
     "descriptionKey": "brands.infiltra.description",
     "logo": "brands/inframind/assets/logo.png",
-    "order": 3
+    "order": 3,
+    "icon": "shield"
   }
 ]

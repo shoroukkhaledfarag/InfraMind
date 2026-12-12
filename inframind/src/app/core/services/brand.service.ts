@@ -1,10 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { BrandConfig } from '@core/models';
 import { brandConfig } from '@core/config/active-brand';
 
 @Injectable({ providedIn: 'root' })
 export class BrandService {
   private readonly config: BrandConfig = brandConfig;
+  private readonly document = inject(DOCUMENT);
 
   get id(): string {
     return this.config.id;
@@ -43,7 +45,7 @@ export class BrandService {
   }
 
   applyFavicon(): void {
-    const link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
+    const link = this.document.querySelector<HTMLLinkElement>("link[rel='icon']");
     if (link) {
       link.href = this.config.favicon;
     }

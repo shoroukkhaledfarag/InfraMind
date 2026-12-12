@@ -6,7 +6,9 @@ import { provideTranslateService, provideTranslateLoader } from '@ngx-translate/
 import { routes } from './app.routes';
 import { appInitializer } from '@core/initializers/app.initializer';
 import { ContactService } from '@core/services/contact/contact.service';
-import { MockContactService } from '@core/services/contact/mock-contact.service';
+import { EmailjsContactService } from '@core/services/contact/emailjs-contact.service';
+import { EMAILJS_CONFIG } from '@core/tokens/contact.tokens';
+import { contactConfig } from '@core/config/active-brand';
 import { BrandTranslateLoader } from '@core/loaders/brand-translate.loader';
 
 export const appConfig: ApplicationConfig = {
@@ -31,7 +33,8 @@ export const appConfig: ApplicationConfig = {
     },
     {
       provide: ContactService,
-      useClass: MockContactService,
+      useClass: EmailjsContactService,
     },
+    { provide: EMAILJS_CONFIG, useValue: contactConfig },
   ],
 };

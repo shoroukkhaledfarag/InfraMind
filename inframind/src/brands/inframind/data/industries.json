@@ -4,7 +4,7 @@
     "slug": "banking",
     "titleKey": "industries.banking.title",
     "descriptionKey": "industries.banking.description",
-    "icon": "🏦",
+    "icon": "bank",
     "order": 1
   },
   {
@@ -12,7 +12,7 @@
     "slug": "telecom",
     "titleKey": "industries.telecom.title",
     "descriptionKey": "industries.telecom.description",
-    "icon": "📱",
+    "icon": "tower",
     "order": 2
   },
   {
@@ -20,7 +20,7 @@
     "slug": "government",
     "titleKey": "industries.government.title",
     "descriptionKey": "industries.government.description",
-    "icon": "🏛️",
+    "icon": "bank",
     "order": 3
   },
   {
@@ -28,7 +28,7 @@
     "slug": "enterprise",
     "titleKey": "industries.enterprise.title",
     "descriptionKey": "industries.enterprise.description",
-    "icon": "🏢",
+    "icon": "building",
     "order": 4
   }
 ]

@@ -1,19 +1,15 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { HeroComponent, SectionComponent, CardComponent } from '@shared/components';
-import { ContentService } from '@core/services/content.service';
+import { TranslatePipe } from '@ngx-translate/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { HeroComponent, SectionComponent, CtaBannerComponent, RevealDirective, AsArrayPipe } from '@shared/components';
+import { ContentService } from '@core/services/content.service';
 
 @Component({
   selector: 'app-industries',
   standalone: true,
-  imports: [CommonModule, HeroComponent, SectionComponent, CardComponent],
+  imports: [TranslatePipe, HeroComponent, SectionComponent, CtaBannerComponent, RevealDirective, AsArrayPipe],
   templateUrl: './industries.component.html',
-  styles: `
-    .grid--2 {
-      @media (min-width: 768px) { grid-template-columns: repeat(2, 1fr); }
-    }
-  `,
+  styleUrl: './industries.component.scss',
 })
 export class IndustriesComponent {
   private readonly contentService = inject(ContentService);

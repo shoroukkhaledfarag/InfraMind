@@ -1,23 +1,86 @@
-<app-hero titleKey="about.hero.title" subtitleKey="about.hero.subtitle" [compact]="true" />
+<app-hero eyebrowKey="labels.company" titleKey="about.hero.title" subtitleKey="about.hero.subtitle" [compact]="true" icon="globe" [logo3d]="true" />
 
-<app-section titleKey="about.story.title">
-  <p>{{ 'about.story.p1' | translate }}</p>
-  <p>{{ 'about.story.p2' | translate }}</p>
-</app-section>
+<!-- Story + what we focus on -->
+<section class="story">
+  <div class="container story__inner">
+    <div class="story__text" appReveal>
+      <h2>{{ 'about.story.title' | translate }}</h2>
+      <p class="story__lead">{{ 'about.story.p1' | translate }}</p>
+      <p>{{ 'about.story.p2' | translate }}</p>
+    </div>
 
-<app-section titleKey="about.leadership.title" subtitleKey="about.leadership.subtitle" [alt]="true" [centered]="true">
-  <div class="leadership-card">
-    <div class="leadership-card__avatar">KH</div>
-    <h3>{{ 'about.leadership.khaled.name' | translate }}</h3>
-    <p class="leadership-card__role">{{ 'about.leadership.khaled.role' | translate }}</p>
-    <p>{{ 'about.leadership.khaled.bio' | translate }}</p>
+    <aside class="focus" appReveal style="--reveal-delay: 150ms">
+      <h3 class="focus__title">{{ 'home.solutions.title' | translate }}</h3>
+      <ul class="focus__list">
+        @for (solution of solutions(); track solution.id) {
+          <li>
+            <a class="focus__item" [routerLink]="['/solutions', solution.slug]">
+              <span class="focus__icon">
+                <span class="icon" [style.--icon]="'url(design/' + solution.icon + '.svg)'"></span>
+              </span>
+              <span class="focus__name">{{ solution.titleKey | translate }}</span>
+              <span class="focus__arrow flip-rtl" aria-hidden="true">→</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- Leadership -->
+<section class="leader-band">
+  <div class="container">
+    <div class="leader-band__head" appReveal>
+      <h2>{{ 'about.leadership.title' | translate }}</h2>
+      <p>{{ 'about.leadership.subtitle' | translate }}</p>
+    </div>
+
+    <article class="leader" appReveal style="--reveal-delay: 120ms">
+      <div class="leader__portrait" aria-hidden="true">
+        <img class="leader__ring" src="design/motif-ring.svg" alt="" width="312" height="145" />
+        <span class="leader__initials">KH</span>
+      </div>
+      <div class="leader__body">
+        <span class="leader__quote" aria-hidden="true">“</span>
+        <p class="leader__bio">{{ 'about.leadership.khaled.bio' | translate }}</p>
+        <div class="leader__sign">
+          <h3>{{ 'about.leadership.khaled.name' | translate }}</h3>
+          <span>{{ 'about.leadership.khaled.role' | translate }}</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- Values -->
+<app-section titleKey="about.values.title">
+  <div class="values" appReveal>
+    @for (value of values; track value.key) {
+      <article class="value">
+        <span class="value__icon">
+          <span class="icon" [style.--icon]="'url(design/' + value.icon + '.svg)'"></span>
+        </span>
+        <h3>{{ 'about.values.' + value.key + '.title' | translate }}</h3>
+        <p>{{ 'about.values.' + value.key + '.description' | translate }}</p>
+      </article>
+    }
   </div>
 </app-section>
 
-<app-section titleKey="about.values.title" [centered]="true">
-  <div class="grid">
-    <app-card icon="⭐" titleKey="about.values.excellence.title" descriptionKey="about.values.excellence.description" />
-    <app-card icon="🤝" titleKey="about.values.partnership.title" descriptionKey="about.values.partnership.description" />
-    <app-card icon="💡" titleKey="about.values.innovation.title" descriptionKey="about.values.innovation.description" />
+<!-- Industries -->
+<app-section titleKey="home.industries.title" subtitleKey="home.industries.subtitle" [alt]="true">
+  <div class="sectors" appReveal>
+    @for (industry of industries(); track industry.id) {
+      <a class="sector" routerLink="/industries">
+        <span class="icon" [style.--icon]="'url(design/' + industry.icon + '.svg)'"></span>
+        {{ industry.titleKey | translate }}
+      </a>
+    }
   </div>
 </app-section>
+
+<!-- Our office -->
+<app-office />
+
+<app-cta-banner />

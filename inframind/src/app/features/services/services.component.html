@@ -1,13 +1,17 @@
-<app-hero titleKey="services.hero.title" subtitleKey="services.hero.subtitle" [compact]="true" />
+<app-hero titleKey="services.hero.title" subtitleKey="services.hero.subtitle" [compact]="true" icon="layers" />
 
 <app-section>
   <div class="grid">
-    @for (service of services(); track service.id) {
+    @for (service of services(); track service.id; let i = $index) {
       <app-card
         [icon]="service.icon"
+        tagKey="labels.service"
+        [tagNumber]='(i < 9 ? "0" : "") + (i + 1)'
         [titleKey]="service.titleKey"
         [descriptionKey]="service.descriptionKey"
       />
     }
   </div>
 </app-section>
+
+<app-cta-banner />

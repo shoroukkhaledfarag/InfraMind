@@ -1,6 +1,6 @@
 @use 'variables' as *;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap');
 
 h1,
 h2,
@@ -10,20 +10,22 @@ h5,
 h6 {
   font-family: $font-family-heading;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
   color: $color-primary;
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1.875rem, 5vw, 3.875rem);
+  letter-spacing: -0.015em;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-size: clamp(1.5rem, 4vw, 2.625rem);
+  letter-spacing: -0.01em;
 }
 
 h3 {
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-size: 1.25rem;
 }
 
 h4 {
@@ -37,6 +39,22 @@ p {
   &:last-child {
     margin-bottom: 0;
   }
+}
+
+// Small uppercase label, e.g. "02 / SOLUTIONS"
+.eyebrow {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 17px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $color-secondary;
+}
+
+// Letter-spacing breaks Arabic letter joining
+[dir='rtl'] :is(h1, h2, h3, .eyebrow, .hero__eyebrow) {
+  letter-spacing: 0;
 }
 
 .text-gradient {

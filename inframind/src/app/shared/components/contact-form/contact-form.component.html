@@ -47,7 +47,36 @@
     </div>
   </div>
 
-  @if (showSubject) {
+  @if (variant === 'partner') {
+    <div class="contact-form__grid">
+      <div class="contact-form__field">
+        <label for="region">{{ 'partner.form.region' | translate }}</label>
+        <input id="region" type="text" formControlName="region" [placeholder]="'partner.form.regionPlaceholder' | translate" />
+      </div>
+      <div class="contact-form__field">
+        <label for="clientBase">{{ 'partner.form.clientBase' | translate }}</label>
+        <select id="clientBase" formControlName="clientBase">
+          <option value="">{{ 'partner.form.clientBasePlaceholder' | translate }}</option>
+          @for (option of 'partner.form.clientOptions' | translate | asArray; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+      </div>
+    </div>
+  } @else {
+  <div class="contact-form__field">
+    <label for="interest">{{ 'contact.form.interest' | translate }}</label>
+    <select id="interest" formControlName="interest">
+      <option value="">{{ 'contact.form.interestPlaceholder' | translate }}</option>
+      @for (solution of solutions(); track solution.id) {
+        <option [value]="solution.titleKey | translate">{{ solution.titleKey | translate }}</option>
+      }
+      <option [value]="'contact.form.interestOther' | translate">{{ 'contact.form.interestOther' | translate }}</option>
+    </select>
+  </div>
+  }
+
+  @if (showSubject && variant === 'contact') {
     <div class="contact-form__field">
       <label for="subject">{{ 'contact.form.subject' | translate }}</label>
       <input
@@ -60,16 +89,22 @@
   }
 
   <div class="contact-form__field">
-    <label for="message">{{ 'contact.form.message' | translate }} *</label>
+    <label for="message">{{ (variant === 'partner' ? 'partner.form.message' : 'contact.form.message') | translate }} *</label>
     <textarea
       id="message"
       formControlName="message"
       rows="5"
-      [placeholder]="'contact.form.messagePlaceholder' | translate"
+      [placeholder]="messagePlaceholderKey | translate"
     ></textarea>
     @if (form.get('message')?.invalid && form.get('message')?.touched) {
       <span class="contact-form__error">{{ 'contact.form.messageRequired' | translate }}</span>
     }
+  </div>
+
+  <!-- Honeypot: off-screen, skipped by keyboard and screen readers -->
+  <div class="contact-form__trap" aria-hidden="true">
+    <label for="website">{{ 'contact.form.honeypot' | translate }}</label>
+    <input id="website" type="text" formControlName="website" tabindex="-1" autocomplete="off" />
   </div>
 
   @if (statusMessage()) {

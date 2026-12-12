@@ -2,7 +2,7 @@
 
 A portable, multi-brand corporate website framework built with **Angular 19**, **TypeScript**, and **SCSS**. The same codebase supports multiple corporate websites by changing configuration files only.
 
-**First implementation:** [InfraMind Technologies](https://www.inframindtech.com)
+**First implementation:** [InfraMind Technologies](https://www.inframindtech.net)
 
 ---
 

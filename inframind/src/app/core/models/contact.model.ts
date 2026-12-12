@@ -3,7 +3,15 @@ export interface ContactFormPayload {
   email: string;
   phone?: string;
   company?: string;
+  /** Solution the visitor is interested in */
+  interest?: string;
   subject?: string;
+  /** contact, demo or partner */
+  type?: string;
+  /** Partner enquiries: region / countries covered */
+  region?: string;
+  /** Partner enquiries: main client base */
+  clientBase?: string;
   message: string;
 }
 

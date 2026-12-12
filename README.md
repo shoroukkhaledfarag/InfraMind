@@ -22,6 +22,4 @@ See [inframind/README.md](inframind/README.md) for full framework documentation 
 
 ## Project Assets
 
-- `Inframind_Website_Copy_Draft V1.docx` — Website copy source
-- `WhatsApp Image 2026-07-31 at 3.50.02 PM.jpeg` — Branding reference
-- `domain name.txt` — www.inframindtech.com
+- `domain name.txt` lists the live domain. Internal documents (copy drafts, contracts, registry extracts) are kept outside this public repository.

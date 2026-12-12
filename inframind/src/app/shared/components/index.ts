@@ -8,3 +8,8 @@ export { ContactFormComponent } from './contact-form/contact-form.component';
 export { LanguageSwitcherComponent } from './language-switcher/language-switcher.component';
 export { NavbarComponent } from './navbar/navbar.component';
 export { FooterComponent } from './footer/footer.component';
+export { CtaBannerComponent } from './cta-banner/cta-banner.component';
+export { RevealDirective } from '../directives/reveal.directive';
+export { OfficeComponent } from './office/office.component';
+export { AsArrayPipe } from '../pipes/as-array.pipe';
+export { Logo3dComponent } from './logo-3d/logo-3d.component';

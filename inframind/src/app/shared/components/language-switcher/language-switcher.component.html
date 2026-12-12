@@ -1,13 +1,19 @@
 <div class="lang-switcher" role="group" [attr.aria-label]="'common.language' | translate">
-  @for (lang of languageService.languages; track lang.code) {
+  <span class="icon lang-switcher__globe" style="--icon: url(design/globe-nav.svg)" aria-hidden="true"></span>
+  @for (lang of languageService.languages; track lang.code; let last = $last) {
     <button
       type="button"
       class="lang-switcher__btn"
+      [class.lang-switcher__btn--ar]="lang.code === 'ar'"
       [class.lang-switcher__btn--active]="languageService.currentLanguage === lang.code"
       (click)="setLanguage(lang.code)"
       [attr.aria-pressed]="languageService.currentLanguage === lang.code"
+      [attr.lang]="lang.code"
     >
-      {{ lang.label }}
+      {{ lang.code === 'ar' ? 'ع' : lang.label }}
     </button>
+    @if (!last) {
+      <span class="lang-switcher__sep" aria-hidden="true">/</span>
+    }
   }
 </div>

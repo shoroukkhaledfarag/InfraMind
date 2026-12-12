@@ -3,42 +3,42 @@
     "id": "distribution",
     "titleKey": "services.distribution.title",
     "descriptionKey": "services.distribution.description",
-    "icon": "📦",
+    "icon": "layers",
     "order": 1
   },
   {
     "id": "consultation",
     "titleKey": "services.consultation.title",
     "descriptionKey": "services.consultation.description",
-    "icon": "💡",
+    "icon": "award",
     "order": 2
   },
   {
     "id": "professional",
     "titleKey": "services.professional.title",
     "descriptionKey": "services.professional.description",
-    "icon": "⚙️",
+    "icon": "server",
     "order": 3
   },
   {
     "id": "managed",
     "titleKey": "services.managed.title",
     "descriptionKey": "services.managed.description",
-    "icon": "🔧",
+    "icon": "pulse",
     "order": 4
   },
   {
     "id": "channel",
     "titleKey": "services.channel.title",
     "descriptionKey": "services.channel.description",
-    "icon": "🤝",
+    "icon": "network",
     "order": 5
   },
   {
     "id": "project-management",
     "titleKey": "services.projectManagement.title",
     "descriptionKey": "services.projectManagement.description",
-    "icon": "📋",
+    "icon": "screen",
     "order": 6
   }
 ]
